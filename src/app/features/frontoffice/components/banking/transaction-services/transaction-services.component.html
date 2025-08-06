@@ -1,0 +1,278 @@
+<!-- Page Container - Full Width -->
+<div class="h-full w-full text-black overflow-auto ">
+    <!-- Main content with proper spacing -->
+    <div class="p-4 md:p-8">
+      <!-- Header -->
+      <div class="dashboard-header flex justify-between items-center p-4 md:p-6 bg-[#00E8AE] rounded-2xl md:rounded-3xl mx-1 shadow-lg">
+        <div class="flex justify-between items-center">
+          <h1 class="text-xl md:text-2xl font-semibold text-black">Transaction Services</h1>
+        </div>
+        <!-- Day/Night Toggle Button -->
+        <div class="flex items-center space-x-4">  
+          <button 
+            (click)="toggleTheme()" 
+            class="p-2 md:p-3 rounded-full bg-black dark:bg-white border-2 border-[#012A2B] dark:border-[#012A2B] flex items-center justify-center cursor-pointer shadow-md hover:scale-105 transition-transform"
+            id="theme-toggle-button"
+            aria-label="Toggle theme">
+            <!-- Sun icon (shows in dark mode) -->
+            <svg *ngIf="isDarkMode" class="w-5 h-5 md:w-6 md:h-6 text-[#00E8AE]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Moon icon (shows in light mode) -->
+            <svg *ngIf="!isDarkMode" class="w-5 h-5 md:w-6 md:h-6 text-[#00E8AE]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Guide Section -->
+      <div *ngIf="showGuide" class="mt-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 backdrop-blur-sm backdrop-filter">
+        <div class="flex items-start space-x-4">
+          <div class="bg-[#00E8AE] bg-opacity-20 p-3 rounded-full flex-shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#00E8AE]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-gray-800 dark:text-white mb-2">ForsaFin Transfer Guide</h2>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">Welcome to ForsaFin transfer service. You can use this page to transfer funds securely and efficiently.</p>
+            
+            <div class="mt-4 bg-gradient-to-br from-blue-50 to-sky-50 dark:from-blue-900/20 dark:to-sky-900/20 p-4 rounded-lg border border-blue-100 dark:border-blue-900/30">
+              <div class="flex items-center mb-2">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-r from-blue-400 to-blue-600 flex items-center justify-center mr-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                  </svg>
+                </div>
+                <h3 class="font-semibold text-blue-800 dark:text-blue-300">Transfers</h3>
+              </div>
+              <p class="text-sm text-gray-600 dark:text-gray-400">Send money to other ForsaFin accounts using their RIB number. Transfers include a 2% service fee.</p>
+            </div>
+            
+            <div class="mt-4 bg-gray-50 dark:bg-gray-900/50 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
+              <h3 class="font-semibold text-gray-700 dark:text-gray-300 mb-2">For Your Security</h3>
+              <ul class="list-disc list-inside text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                <li>Always keep your account password confidential</li>
+                <li>Double-check recipient details before confirming transfers</li>
+                <li>Include clear descriptions for easier transaction tracking</li>
+                <li>Contact support immediately if you notice any unauthorized transactions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-4 flex justify-end">
+          <button (click)="toggleGuide()" class="text-sm text-gray-500 dark:text-gray-400 hover:text-[#00E8AE] dark:hover:text-[#00E8AE] transition-colors">
+            Hide Guide
+          </button>
+        </div>
+      </div>
+
+      <!-- Show Guide Button (when guide is hidden) -->
+      <div *ngIf="!showGuide" class="mt-6 flex justify-end">
+        <button (click)="toggleGuide()" class="flex items-center space-x-2 text-sm bg-white dark:bg-gray-800 py-2 px-4 rounded-lg shadow hover:shadow-md transition-all text-gray-600 dark:text-gray-300 hover:text-[#00E8AE] dark:hover:text-[#00E8AE]">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Show Transfer Guide</span>
+        </button>
+      </div>
+
+
+      <!-- Transaction Fee Note -->
+      <div *ngIf="!loading" class="mt-4 p-4 bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 rounded-lg text-sm">
+        <div class="flex items-start">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div>
+            <p class="font-medium mb-1">Transfer Fee</p>
+            <p>Please note that a 2% service fee will be applied to all transfers.</p>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Account Selection Cards -->
+      <div *ngIf="!loading && accounts && accounts.length > 0" class="mt-8">
+        <div class="bg-black p-4 rounded-xl shadow-md border ">
+          <h2 class="text-xl font-bold mb-1 text-white  flex items-center">
+            Select Account
+          </h2>
+          <p class="text-sm text-gray-400">Choose the account you want to transfer from</p>
+        </div>
+        
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+          <div *ngFor="let account of accounts" 
+               (click)="selectAccount(account)"
+               class="border-2 rounded-xl p-4 cursor-pointer shadow-lg transition-all duration-200 ease-in-out"
+               [class.border-[#D9FF43]]="selectedAccount?.idBAnckAccount === account.idBAnckAccount"
+               [class.border-transparent]="selectedAccount?.idBAnckAccount !== account.idBAnckAccount"
+               style="background-color: black;">
+            
+            <!-- Card Header -->
+            <div class="flex justify-between items-center mb-2">
+              <div class="uppercase text-sm font-semibold text-white">
+                {{ account?.accountType || 'CHECKING' }}
+              </div>
+              <div class="bg-[#00E8AE] text-black text-xs font-medium rounded-full px-2 py-0.5">
+                Active
+              </div>
+            </div>
+            
+            <!-- Account Number -->
+            <div class="mb-4 text-gray-300 text-sm font-mono">
+              {{ account?.rib }}
+            </div>
+            
+            <!-- Balance -->
+            <div class="text-[#ADFE30] text-xl font-bold">
+              TND {{ account?.balance | number:'1.2-2' }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- transfer form -->
+      <div *ngIf="!loading && selectedAccount" class="mt-8">
+        <div class="bg-gradient-to-r from-[#012A2B] to-[#034546] text-white p-6 rounded-xl shadow-lg">
+          <div class="flex items-center justify-center mb-4">
+            <div class="bg-blue-900 rounded-full p-2.5 mr-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+              </svg>
+            </div>
+            <h2 class="text-lg font-bold text-center">Transfer Money</h2>
+          </div>
+          
+          <form (submit)="makeTransfer(); $event.preventDefault()">
+            <!-- Selected Account Info -->
+            <div class="mb-4 p-3 rounded-lg bg-black bg-opacity-20 flex items-center space-x-3">
+              <div class="p-1.5 rounded-full bg-blue-800 bg-opacity-50">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs text-gray-300">From Account</div>
+                <div class="font-medium text-sm">{{ selectedAccount?.accountType || 'CHECKING' }}</div>
+                <div class="text-xs text-gray-400">TND {{ selectedAccount?.balance | number:'1.2-2' }}</div>
+              </div>
+            </div>
+
+            <!-- Destination Account -->
+            <div class="mb-3">
+              <label class="block text-gray-400 text-xs font-medium mb-1">Recipient Account Number (RIB)</label>
+              <input 
+                type="text" 
+                [(ngModel)]="destinationRib" 
+                name="destinationRib"
+                placeholder="Enter destination RIB" 
+                class="w-full py-2 px-3 text-sm bg-[#023b3c] border border-gray-700 rounded-lg focus:ring-[#00E8AE] focus:border-[#00E8AE] text-white" />
+            </div>
+
+            <!-- Amount -->
+            <div class="mb-3">
+              <label class="block text-gray-400 text-xs font-medium mb-1">Amount (TND)</label>
+              <div class="relative">
+               
+                <input 
+                  type="number" 
+                  [(ngModel)]="amount" 
+                  name="amount"
+                  placeholder=" 0.00" 
+                  class="w-full py-2 px-10 text-sm bg-[#023b3c] border border-gray-700 rounded-lg focus:ring-[#00E8AE] focus:border-[#00E8AE] text-white" />
+              </div>
+              <p class="text-xs text-yellow-500 mt-1">2% service fee will be applied</p>
+            </div>
+
+            <!-- Account Password -->
+            <div class="mb-3">
+              <label class="block text-gray-400 text-xs font-medium mb-1">Bank Account Password</label>
+              <input 
+                type="password" 
+                [(ngModel)]="password" 
+                name="password"
+                placeholder="Enter your bank account password" 
+                class="w-full py-2 px-3 text-sm bg-[#023b3c] border border-gray-700 rounded-lg focus:ring-[#00E8AE] focus:border-[#00E8AE] text-white" />
+            </div>
+
+            <!-- Description -->
+            <div class="mb-4">
+              <label class="block text-gray-400 text-xs font-medium mb-1">Description (Optional)</label>
+              <textarea 
+                [(ngModel)]="description" 
+                name="description"
+                placeholder="Add a description for this transfer" 
+                rows="2" 
+                class="w-full py-2 px-3 text-sm bg-[#023b3c] border border-gray-700 rounded-lg focus:ring-[#00E8AE] focus:border-[#00E8AE] text-white"></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button 
+              type="submit" 
+              [disabled]="loading" 
+              class="w-full py-3 px-4 bg-gradient-to-r from-[#00E8AE] to-[#00d0c1] hover:bg-opacity-90 text-black font-medium rounded-lg transition-all disabled:opacity-50 shadow-lg hover:shadow-xl text-sm">
+              Transfer Money
+            </button>
+          </form>
+        </div>
+      </div>
+
+      
+    </div>
+  </div>
+  
+  <style>
+    .toggle-checkbox:checked {
+      right: 0;
+      border-color: #00E8AE;
+    }
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: #00E8AE;
+    }
+  </style>
+    
+  <!-- Status Messages on main view -->
+  <div class="mt-1 space-y-4">
+   
+
+    <!-- Success Message -->
+    <div *ngIf="success" class="flex items-center p-4 rounded-lg bg-gradient-to-r from-green-500 to-teal-500 text-white shadow-lg transform transition-all duration-300 ease-in-out">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <p class="font-medium">{{ message }}</p>
+    </div>
+  </div>
+  
+  <!-- Full page loading overlay -->
+  <div *ngIf="loading" class="fixed inset-0 flex flex-col items-center justify-center bg-black bg-opacity-70 backdrop-blur-sm z-50">
+    <div class="flex flex-col items-center">
+      <!-- Logo circle with animation -->
+      <div class="relative w-24 h-24 mb-6">
+        <div class="absolute inset-0 rounded-full border-4 border-[#00E8AE] opacity-75 animate-ping"></div>
+        <div class="absolute inset-0 rounded-full bg-[#012A2B] border-4 border-[#00E8AE] flex items-center justify-center">
+         
+          <span class="text-[#00E8AE] text-2xl font-bold">ForsaFin</span>
+        </div>
+      </div>
+      
+      <!-- ForsaFin text -->
+      <div class="text-[#00E8AE] text-2xl font-bold mb-2">ForsaFin</div>
+      
+      <!-- processing text -->
+      <div class="text-white text-sm">Processing your transaction...</div>
+      
+      <!-- Loading animation dots -->
+      <div class="flex space-x-2 mt-4">
+        <div class="w-2 h-2 rounded-full bg-[#00E8AE] animate-bounce" style="animation-delay: 0ms"></div>
+        <div class="w-2 h-2 rounded-full bg-[#00E8AE] animate-bounce" style="animation-delay: 150ms"></div>
+        <div class="w-2 h-2 rounded-full bg-[#00E8AE] animate-bounce" style="animation-delay: 300ms"></div>
+      </div>
+    </div>
+  </div>
+  
+  

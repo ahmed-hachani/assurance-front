@@ -1,0 +1,112 @@
+/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Définir des variables CSS personnalisées pour les thèmes */
+:root {
+  --background-color: black;
+  --text-color: white;
+  color-scheme: light;
+}
+
+.dark {
+  --background-color: white;
+  --text-color: black;
+  color-scheme: dark;
+}
+
+/* Classes personnalisées pour changer facilement la couleur sur basculement de thème */
+.theme-bg {
+  background-color: var(--background-color);
+}
+
+.theme-text {
+  color: var(--text-color);
+}
+
+/* Comportement de base pour tout le document */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Transitions douces pour les changements de couleur */
+body,
+div,
+section,
+button,
+a,
+span,
+li,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+svg {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Cacher la scrollbar */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cacher la scrollbar pour IE, Edge et Firefox */
+html {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+
+  /* Firefox */
+  ::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari, and other WebKit browsers */
+  }
+
+  /* Fallback for unsupported browsers */
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Ensure dark mode works properly */
+@media (prefers-color-scheme: dark) {
+  html:not(.dark) {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+}
+
+/* Add smooth transition for theme switching */
+body,
+div,
+section,
+button,
+a,
+span,
+li,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+svg {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+}
+
+body {
+  background-color: var(--primary-dark);
+  color: var(--text-light);
+}
+
+/* Remove Tailwind CSS configuration from this file */

@@ -1,0 +1,147 @@
+<!-- Password Change Container -->
+<div class="w-full text-white">
+  <div class="p-4 md:p-6">
+    <!-- Header -->
+    <div class="dashboard-header flex justify-between items-center p-6 bg-[#00E8AE] rounded-3xl mx-1">
+      <div class="mb-4 flex justify-between items-center">
+        <h1 class="text-xl font-semibold text-black">Change Bank Account Password</h1>
+      </div>
+    </div>
+
+    <!-- Form Container -->
+    <div class="max-w-3xl mx-auto mt-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Password Requirements Card -->
+        <div class="md:col-span-1">
+          <div class="bg-[#1C1C1C] p-3 rounded-lg border border-gray-700 text-sm">
+            <h3 class="text-[#00E8AE] font-semibold mb-2">Password Requirements:</h3>
+            <ul class="space-y-1 text-gray-300">
+              <li class="flex items-center">
+                <svg class="w-4 h-4 text-[#00E8AE] mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Min 8 characters
+              </li>
+              <li class="flex items-center">
+                <svg class="w-4 h-4 text-[#00E8AE] mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                One uppercase letter
+              </li>
+              <li class="flex items-center">
+                <svg class="w-4 h-4 text-[#00E8AE] mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                One number
+              </li>
+              <li class="flex items-center">
+                <svg class="w-4 h-4 text-[#00E8AE] mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                One special character
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Password Form -->
+        <div class="md:col-span-2">
+          <form #passwordForm="ngForm" (ngSubmit)="onSubmit()" class="space-y-3">
+            <!-- Current Password -->
+            <div class="relative">
+              <label class="block text-sm font-medium text-[#00E8AE] mb-1">Current Password</label>
+              <div class="relative">
+                <input 
+                  [type]="showCurrentPassword ? 'text' : 'password'"
+                  [(ngModel)]="currentPassword"
+                  name="currentPassword"
+                  required
+                  class="w-full px-3 py-2 bg-[#1C1C1C] border border-gray-700 rounded-md focus:ring-1 focus:ring-[#00E8AE] focus:border-[#00E8AE] text-white"
+                  placeholder="Enter current password"
+                >
+                <button 
+                  type="button" 
+                  (click)="toggleCurrentPasswordVisibility()"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200"
+                >
+                  <svg *ngIf="!showCurrentPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <svg *ngIf="showCurrentPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- New Password -->
+            <div class="relative">
+              <label class="block text-sm font-medium text-[#00E8AE] mb-1">New Password</label>
+              <div class="relative">
+                <input 
+                  [type]="showNewPassword ? 'text' : 'password'"
+                  [(ngModel)]="newPassword"
+                  name="newPassword"
+                  required
+                  class="w-full px-3 py-2 bg-[#1C1C1C] border border-gray-700 rounded-md focus:ring-1 focus:ring-[#00E8AE] focus:border-[#00E8AE] text-white"
+                  placeholder="Enter new password"
+                >
+                <button 
+                  type="button" 
+                  (click)="toggleNewPasswordVisibility()"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200"
+                >
+                  <svg *ngIf="!showNewPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <svg *ngIf="showNewPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="relative">
+              <label class="block text-sm font-medium text-[#00E8AE] mb-1">Confirm New Password</label>
+              <div class="relative">
+                <input 
+                  [type]="showConfirmPassword ? 'text' : 'password'"
+                  [(ngModel)]="confirmPassword"
+                  name="confirmPassword"
+                  required
+                  class="w-full px-3 py-2 bg-[#1C1C1C] border border-gray-700 rounded-md focus:ring-1 focus:ring-[#00E8AE] focus:border-[#00E8AE] text-white"
+                  placeholder="Confirm new password"
+                >
+                <button 
+                  type="button" 
+                  (click)="toggleConfirmPasswordVisibility()"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200"
+                >
+                  <svg *ngIf="!showConfirmPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <svg *ngIf="showConfirmPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button 
+              type="submit"
+              [disabled]="!passwordForm.valid || !passwordsMatch()"
+              class="w-full py-2 px-4 bg-[#00E8AE] text-black font-medium rounded-md hover:bg-[#00c796] focus:outline-none focus:ring-2 focus:ring-[#00E8AE] focus:ring-opacity-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+            >
+              Change Password
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

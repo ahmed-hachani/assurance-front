@@ -1,0 +1,66 @@
+<div class="flip-card-back bg-[oklch(0_0_0)] text-white rounded-xl shadow-lg max-w-3xl mx-auto p-6">
+  <div class="mb-6 border-b border-gray-700 pb-4">
+    <h4 class="text-xl font-semibold">{{ isEditMode ? 'Modifier' : 'Nouvelle' }} Police d'Assurance</h4>
+  </div>
+
+  <form [formGroup]="policeForm" (ngSubmit)="onSubmit()" class="space-y-6">
+    <div class="mb-3">
+      <label class="block text-sm font-medium mb-1">Nom de la Police</label>
+      <input type="text" formControlName="nom" placeholder="Entrez le nom de la police"
+        class="w-full bg-gray-900 text-white border border-gray-600 rounded-md px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 mb-3">
+      <div>
+        <label class="block text-sm font-medium mb-1">Date de Début</label>
+        <input type="date" formControlName="dateDebut" title="Date de Début" placeholder="Sélectionnez la date de début"
+          class="w-full bg-gray-900 text-white border border-gray-600 rounded-md px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Date de Fin</label>
+        <input type="date" formControlName="dateFin" title="Date de Fin" placeholder="Sélectionnez la date de fin"
+          class="w-full bg-gray-900 text-white border border-gray-600 rounded-md px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="block text-sm font-medium mb-1">Produit d'Assurance</label>
+      <select formControlName="produitAssurance" title="Produit d'Assurance"
+        class="w-full bg-gray-900 text-white border border-gray-600 rounded-md px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <option value="">Sélectionnez un produit d'assurance</option>
+        <option *ngFor="let produit of produits" [value]="produit.idProductAssurance">
+          {{ produit.nomProduct }}
+        </option>
+      </select>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 mb-3">
+      <div>
+        <label class="block text-sm font-medium mb-1">Statut</label>
+        <select formControlName="statut" title="Sélectionnez un statut"
+          class="w-full bg-gray-900 text-white border border-gray-600 rounded-md px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="">Sélectionnez un statut</option>
+          <option *ngFor="let statut of Status | enumToArray" [value]="statut">
+            {{ statut }}
+          </option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Prime Annuelle</label>
+        <input type="number" formControlName="primeAnnuelle" placeholder="Entrez la prime annuelle"
+          class="w-full bg-gray-900 text-white border border-gray-600 rounded-md px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-3 pt-4">
+      <button type="button" (click)="router.navigate(['/admin/dashboard/insurance/polices'])"
+        class="bg-gray-600 hover:bg-gray-500 text-white font-medium px-4 py-2 rounded-md">
+        <i class="fas fa-times"></i> Annuler
+      </button>
+      <button type="submit" [disabled]="!policeForm.valid"
+        class="bg-green-600 hover:bg-green-500 text-white font-medium px-4 py-2 rounded-md disabled:opacity-50 disabled:cursor-not-allowed">
+        <i class="fas fa-save"></i> {{ isEditMode ? 'Mettre à jour' : 'Créer' }}
+      </button>
+    </div>
+  </form>
+</div>

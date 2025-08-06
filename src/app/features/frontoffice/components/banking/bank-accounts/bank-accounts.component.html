@@ -1,0 +1,236 @@
+<!-- page Container - Full Width -->
+<div class="h-full w-full text-black  overflow-auto ">
+    <!-- main content with proper spacing -->
+    <div class="p-4 md:p-8">
+
+      <!--  Header -->
+      <div class="dashboard-header flex justify-between items-center p-4 md:p-6 bg-[#00E8AE] rounded-2xl md:rounded-3xl mx-1 shadow-lg">
+        <div class="flex justify-between items-center">
+          <h1 class="text-xl md:text-2xl font-semibold text-black">Bank Accounts</h1>
+        </div>
+        <!-- Day/Night Toggle Button -->
+        <div class="flex items-center space-x-4">  
+          <button 
+            (click)="toggleTheme()" 
+            class="p-2 md:p-3 rounded-full bg-black dark:bg-white border-2 border-[#012A2B] dark:border-[#012A2B] flex items-center justify-center cursor-pointer shadow-md hover:scale-105 transition-transform"
+            id="theme-toggle-button"
+            aria-label="Toggle theme">
+            <!-- Sun icon (shows in dark mode) -->
+            <svg *ngIf="isDarkMode" class="w-5 h-5 md:w-6 md:h-6 text-[#00E8AE]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Moon icon (shows in light mode) -->
+            <svg *ngIf="!isDarkMode" class="w-5 h-5 md:w-6 md:h-6 text-[#00E8AE]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="loading" class="flex justify-center items-center mt-10 h-64">
+        <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-[#00E8AE]"></div>
+      </div>
+
+      <!-- Error State -->
+      <div *ngIf="error" class="mt-8 bg-red-100 dark:bg-red-900 p-4 rounded-xl">
+        <p class="text-red-700 dark:text-red-200">{{ errorMessage }}</p>
+      </div>
+
+      <!-- No Accounts State -->
+      <div *ngIf="!loading && !error && (!accounts || accounts.length === 0)" class="mt-8 bg-blue-100 dark:bg-blue-900 p-6 rounded-xl text-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto mb-4 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+        </svg>
+        <h2 class="text-xl font-bold text-blue-800 dark:text-blue-200 mb-2">No Bank Accounts Found</h2>
+        <p class="text-blue-600 dark:text-blue-300">You don't have any bank accounts yet. Please contact your bank to open an account.</p>
+      </div>
+
+      <!-- Account Selection (Only shows if multiple accounts) -->
+      <div *ngIf="!loading && !error && accounts && accounts.length > 1" class="mt-6">
+        <h2 class="text-lg font-semibold mb-3">Your Accounts</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div 
+            *ngFor="let acc of accounts" 
+            (click)="selectAccount(acc)"
+            class="bg-black  p-4 rounded-xl shadow-md hover:shadow-lg transition-shadow cursor-pointer"
+            [class.border-2]="selectedAccount?.idBAnckAccount === acc.idBAnckAccount"
+            [class.border-[#00E8AE]]="selectedAccount?.idBAnckAccount === acc.idBAnckAccount">
+            
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-sm font-medium text-white">{{ acc?.accountType }}</span>
+              <span class="px-2 py-1 text-xs rounded-full" 
+                [class.bg-green-100]="acc?.active"
+                [class.text-green-800]="acc?.active"
+                [class.bg-red-100]="!acc?.active"
+                [class.text-red-800]="!acc?.active">
+                {{ acc?.active ? 'Active' : 'Inactive' }}
+              </span>
+            </div>
+            
+            <p class="font-mono text-sm mb-2 truncate text-white">{{ acc?.rib }}</p>
+            <p class="text-lg font-bold text-[#D9FF43]">{{ acc?.balance | currency:'TND ':'symbol':'1.2-2' }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content - Selected Account Details -->
+      <div *ngIf="selectedAccount && !loading && !error" class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+       
+        <div class="lg:col-span-8 space-y-6">
+          
+          <div class="relative h-56 bg-gradient-to-r from-[#012A2B] to-[#014F51] rounded-xl overflow-hidden shadow-xl p-6 text-white">
+            
+            <div class="absolute top-6 left-6">
+              <div class="w-12 h-8 bg-yellow-600 rounded-md flex items-center justify-center">
+                <div class="w-10 h-6 bg-yellow-500 rounded-sm flex flex-wrap items-center justify-center p-1">
+                  <div class="w-1 h-1 bg-yellow-700 m-0.5"></div>
+                  <div class="w-1 h-1 bg-yellow-700 m-0.5"></div>
+                  <div class="w-1 h-1 bg-yellow-700 m-0.5"></div>
+                  <div class="w-1 h-1 bg-yellow-700 m-0.5"></div>
+                </div>
+              </div>
+            </div>
+              
+            
+            <div class="absolute top-6 right-6">
+              <h3 class="text-2xl font-bold tracking-wider text-[#00E8AE]">ForsaFin</h3>
+            </div>
+
+           
+            <div class="absolute bottom-24 left-6 right-6">
+              <p class="text-gray-300 text-xs mb-1">Account Number</p>
+              <p class="font-mono text-lg">{{ selectedAccount?.rib }}</p>
+            </div>
+
+         
+            <div class="absolute bottom-6 left-6">
+              <p class="text-gray-300 text-xs mb-1">Account Holder</p>
+              <p class="text-base font-semibold">{{ selectedAccount?.user?.firstName }} {{ selectedAccount?.user?.lastName }}</p>
+            </div>
+
+        
+            <div class="absolute bottom-6 right-6">
+              <span class="px-3 py-1 bg-[#00E8AE] text-black text-xs font-bold rounded-full">
+                {{ selectedAccount?.accountType }}
+              </span>
+            </div>
+          </div>
+
+      
+          <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+            <div class="flex justify-between items-center mb-4">
+              <h2 class="text-lg text-white font-semibold">Available Balance</h2>
+              <span class="text-xs bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 px-2 py-1 rounded-full">
+                {{ selectedAccount?.active ? 'Active' : 'Inactive' }}
+              </span>
+            </div>
+            <div class="flex items-baseline mb-2">
+              <span class="text-3xl lg:text-4xl font-bold text-[#00E8AE]">{{ selectedAccount?.balance | currency:'TND ':'symbol':'1.2-2' }}</span>
+            </div>
+            <div class="mt-4 flex items-center text-sm text-gray-500 dark:text-gray-400">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Last updated: {{ selectedAccount?.lastUpdated | date:'medium' }}</span>
+            </div>
+          </div>
+
+          <!-- <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+            <h2 class="text-lg text-white font-semibold mb-4">Quick Actions</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <button class="flex flex-col items-center justify-center p-4 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-[#00E8AE] hover:text-black transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                </svg>
+                <span class="text-sm">Transfer</span>
+              </button>
+              
+              <button class="flex flex-col items-center justify-center p-4 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-[#00E8AE] hover:text-black transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span class="text-sm">Schedule</span>
+              </button>
+              <button (click)="changePassword()" class="flex flex-col items-center justify-center p-4 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-[#00E8AE] hover:text-black transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                <span class="text-sm">Change PIN</span>
+              </button>
+            </div>
+          </div> -->
+        </div>
+
+        
+        <div class="lg:col-span-4 space-y-6">
+          <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+            <div class="flex items-center mb-4">
+              <div class="w-14 h-14 bg-[#012A2B] rounded-full flex items-center justify-center text-white text-xl font-bold">
+                {{ selectedAccount?.user?.firstName?.charAt(0) }}{{ selectedAccount?.user?.lastName?.charAt(0) }}
+              </div>
+              <div class="ml-4">
+                <h2 class="text-lg text-white font-semibold">{{ selectedAccount?.user?.firstName }} {{ selectedAccount?.user?.lastName }}</h2>
+                <p class="text-sm text-[#D9FF43]">{{ selectedAccount?.accountType }} Account</p>
+              </div>
+            </div>
+            
+            <div class="space-y-4">
+              <div class="flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 text-gray-500 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <div>
+                  <p class="text-sm text-[#D9FF43] ">Email</p>
+                  <p class="text-sm text-white">{{ selectedAccount?.user?.email }}</p>
+                </div>
+              </div>
+              
+              <div class="flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 text-gray-500 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <div>
+                  <p class="text-sm text-[#D9FF43]">Phone</p>
+                  <p class="text-sm  text-white">{{ selectedAccount?.user?.phone }}</p>
+                </div>
+              </div>
+              
+              <div class="flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 text-gray-500 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
+                </svg>
+                <div>
+                  <p class="text-sm text-[#D9FF43]">ID/CIN</p>
+                  <p class="text-sm  text-white">{{ selectedAccount?.user?.cin }}</p>
+                </div>
+              </div>
+              
+              <div class="flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 text-gray-500 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <div>
+                  <p class="text-sm text-[#D9FF43]">Address</p>
+                  <p class="text-sm  text-white">{{ selectedAccount?.user?.address }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <style>
+    .toggle-checkbox:checked {
+      right: 0;
+      border-color: #00E8AE;
+    }
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: #00E8AE;
+    }
+  </style>
+  

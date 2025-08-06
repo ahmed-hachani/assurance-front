@@ -1,0 +1,148 @@
+<!-- page Container - Full Width -->
+<div class="h-full w-full text-black  overflow-auto ">
+   
+    <div class="p-4 md:p-8">
+
+      <!--  Header -->
+      <div class="dashboard-header flex justify-between items-center p-4 md:p-6 bg-[#00E8AE] rounded-2xl md:rounded-3xl mx-1 shadow-lg">
+        <div class="flex justify-between items-center">
+          <h1 class="text-xl md:text-2xl font-semibold text-black">Create a new bank account</h1>
+        </div>
+        <!-- Day/Night Toggle Button -->
+        <div class="flex items-center space-x-4">  
+          <button 
+            (click)="toggleTheme()" 
+            class="p-2 md:p-3 rounded-full bg-black dark:bg-white border-2 border-[#012A2B] dark:border-[#012A2B] flex items-center justify-center cursor-pointer shadow-md hover:scale-105 transition-transform"
+            id="theme-toggle-button"
+            aria-label="Toggle theme">
+            <!-- Sun icon (shows in dark mode) -->
+            <svg *ngIf="isDarkMode" class="w-5 h-5 md:w-6 md:h-6 text-[#00E8AE]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Moon icon (shows in light mode) -->
+            <svg *ngIf="!isDarkMode" class="w-5 h-5 md:w-6 md:h-6 text-[#00E8AE]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="mt-8 max-w-4xl mx-auto">
+        <!-- Form Card -->
+        <div class="bg-white dark:bg-[#012A2B] rounded-2xl shadow-lg p-6 md:p-8">
+          
+          <!-- Loading State -->
+          <div *ngIf="loading" class="text-center py-10">
+            <div class="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#00E8AE] mb-4"></div>
+            <p class="text-gray-600 dark:text-gray-300">Creating your account...</p>
+          </div>
+          
+          <!-- Error Message -->
+          <div *ngIf="error" class="bg-gradient-to-r from-red-500/20 to-pink-500/20 backdrop-blur-sm p-4 rounded-xl mb-6 flex items-center">
+            <div class="bg-red-500 rounded-full p-2 mr-4">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </div>
+            <p class="text-red-800 dark:text-red-200">{{ errorMessage }}</p>
+          </div>
+          
+          <!-- Success Message -->
+          <div *ngIf="success" class="bg-gradient-to-r from-green-500/20 to-teal-500/20 backdrop-blur-sm p-4 rounded-xl mb-6 flex items-center">
+            <div class="bg-green-500 rounded-full p-2 mr-4">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </div>
+            <p class="text-green-800 dark:text-green-200">{{ successMessage }}</p>
+          </div>
+          
+          <!-- Account Creation Form -->
+          <form *ngIf="!loading && !success" (ngSubmit)="createAccount()" #accountForm="ngForm" class="space-y-6">
+            
+            <!-- Account Type Selection -->
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-200">Account Type</label>
+              
+              <!-- Replace the custom selection with a standard select dropdown -->
+              <select 
+                [(ngModel)]="selectedType" 
+                name="accountType" 
+                required
+                class="w-full p-3 text-white rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-[#00E8AE] focus:border-transparent">
+                <option [ngValue]="null" disabled>Select an account type</option>
+                <option *ngFor="let type of accountTypes" [ngValue]="type">{{ type }}</option>
+              </select>
+            </div>
+            
+            <!-- password -->
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-200">Account Password</label>
+              <input 
+                type="password" 
+                [(ngModel)]="password" 
+                name="password" 
+                required 
+                minlength="6" 
+                class="w-full p-3 text-white rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-[#00E8AE] focus:border-transparent"
+                placeholder="Enter a secure password">
+              <p class="text-xs text-gray-500 dark:text-gray-400">Password must be at least 6 characters</p>
+            </div>
+            
+            <!-- confirm password -->
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-white ">Confirm Password</label>
+              <input 
+                type="password" 
+                [(ngModel)]="confirmPassword" 
+                name="confirmPassword" 
+                required 
+                class="w-full p-3 text-white rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-[#00E8AE] focus:border-transparent"
+                placeholder="Confirm your password">
+              <p *ngIf="password && confirmPassword && password !== confirmPassword" class="text-xs text-red-500">Passwords do not match</p>
+            </div>
+            
+           
+            
+         
+            <div class="pt-4">
+              <button 
+                type="submit" 
+                [disabled]="!accountForm.valid || password !== confirmPassword || !selectedType" 
+                class="w-full py-3 px-4 bg-gradient-to-r from-[#00E8AE] to-[#00E8AE]/80 text-white font-medium rounded-xl shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00E8AE] disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                [ngClass]="{'opacity-50 cursor-not-allowed': !accountForm.valid || password !== confirmPassword || !selectedType}">
+                Create Bank Account
+              </button>
+            </div>
+          </form>
+          
+          <!-- Success View -->
+          <div *ngIf="success" class="text-center py-6">
+            <div class="mx-auto bg-[#00E8AE]/20 rounded-full p-4 inline-flex mb-6">
+              <svg class="w-16 h-16 text-[#00E8AE]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </div>
+            <h2 class="text-2xl font-bold mb-2 text-[#D9FF43]">Account Created Successfully!</h2>
+            <p class="text-gray-600 dark:text-gray-300 mb-6">Your new {{ selectedType }} account is now ready to use. <br><b>You have to recharge your account from the nearest agence.</b></p>
+            
+          </div>
+          
+        </div>
+      </div>
+
+    </div>
+  </div>
+  
+  <style>
+    .toggle-checkbox:checked {
+      right: 0;
+      border-color: #00E8AE;
+    }
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: #00E8AE;
+    }
+  </style>
+  
+

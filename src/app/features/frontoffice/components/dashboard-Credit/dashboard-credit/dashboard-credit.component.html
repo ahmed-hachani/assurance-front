@@ -1,0 +1,153 @@
+<app-navbar></app-navbar>  
+
+<!-- Hero Section -->
+<div class="bg-[#012A2B] relative overflow-hidden px-4 md:px-0 pt-20">
+  <!-- Animated Dollar Icons -->
+  <div class="absolute inset-0 hidden md:block">
+    <img src="assets/dollar-icon.svg" class="absolute w-8 md:w-12 h-8 md:h-12 animate-float" style="top: 10%; left: 5%;" alt="">
+    <img src="assets/dollar-icon.svg" class="absolute w-8 md:w-12 h-8 md:h-12 animate-float-delayed" style="top: 60%; right: 15%;" alt="">
+    <img src="assets/dollar-icon.svg" class="absolute w-8 md:w-12 h-8 md:h-12 animate-float" style="top: 30%; right: 5%;" alt="">
+  </div>
+
+  <div class="container mx-auto py-8 md:py-20 px-6 md:px-12 lg:px-16">
+    <div class="flex flex-col md:flex-row items-center">
+      <!-- Left Content -->
+      <div class="w-full md:w-1/2 z-10 mb-8 md:mb-0 text-center md:text-left pl-0 md:pl-8 lg:pl-12">
+        <h1 class="text-3xl md:text-6xl font-bold text-white leading-tight mb-6">
+          Quick and Easy<br>
+          <span class="bg-[#00FF85] px-2 text-[#012A2B]">Micro-Credit</span><br>
+          Solutions
+        </h1>
+        <p class="text-gray-300 text-sm md:text-lg mb-8 max-w-lg mx-auto md:mx-0">
+          Get the financial support you need with our streamlined micro-credit process. Apply now and receive a decision within minutes.
+        </p>
+        <div class="flex flex-col md:flex-row gap-4 justify-center md:justify-start">
+          <button (click)="startApplication()" type="button" class="w-full md:w-auto bg-[#00FF85] text-[#012A2B] px-6 py-3 rounded-lg font-semibold text-lg hover:bg-[#00CC6B] transition-colors z-20">
+            Get your loan now
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Content -->
+      <div class="w-full md:w-1/2 relative z-10 mt-8 md:mt-0">
+        <div class="relative max-w-sm mx-auto">
+          <!-- Main Card -->
+          <div class="bg-[#011A1B] p-6 rounded-2xl shadow-xl">
+            <h3 class="text-xl font-bold text-white mb-4">Loan Requirements</h3>
+            <ul class="space-y-4">
+              <li class="flex items-center text-gray-300">
+                <svg class="w-5 h-5 text-[#00FF85] mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Age: 18-70 years old
+              </li>
+              <li class="flex items-center text-gray-300">
+                <svg class="w-5 h-5 text-[#00FF85] mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Valid ID & Address Proof
+              </li>
+              <li class="flex items-center text-gray-300">
+                <svg class="w-5 h-5 text-[#00FF85] mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Income Verification
+              </li>
+              <li class="flex items-center text-gray-300">
+                <svg class="w-5 h-5 text-[#00FF85] mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Bank Account Statement
+              </li>
+            </ul>
+          </div>
+
+          <!-- Floating Stats Card -->
+          <div class="absolute -top-4 -right-4 bg-white p-4 rounded-xl shadow-lg transform rotate-6 animate-float">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 bg-[#00FF85] rounded-full flex items-center justify-center">
+                <svg class="w-6 h-6 text-[#012A2B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-gray-600">Maximum Loan</p>
+                <p class="text-lg font-bold text-[#012A2B]">40,000 TND</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Features Section -->
+<div class="bg-[#011A1B] py-16">
+  <div class="container mx-auto px-6 md:px-12 lg:px-16">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Why Choose Our Micro-Credit?</h2>
+      <div class="w-24 h-1 bg-[#00FF85] mx-auto"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Quick Process -->
+      <div class="bg-[#012A2B] rounded-2xl p-6 hover:bg-[#013f41] transition-colors">
+        <div class="w-12 h-12 bg-[#00FF85] rounded-xl flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-[#012A2B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Quick Process</h3>
+        <p class="text-gray-300">Get your loan approved within 24 hours with our streamlined application process.</p>
+      </div>
+
+      <!-- Flexible Terms -->
+      <div class="bg-[#012A2B] rounded-2xl p-6 hover:bg-[#013f41] transition-colors">
+        <div class="w-12 h-12 bg-[#00FF85] rounded-xl flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-[#012A2B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Flexible Terms</h3>
+        <p class="text-gray-300">Choose repayment terms that suit your financial situation, from 6 to 36 months.</p>
+      </div>
+
+      <!-- Competitive Rates -->
+      <div class="bg-[#012A2B] rounded-2xl p-6 hover:bg-[#013f41] transition-colors">
+        <div class="w-12 h-12 bg-[#00FF85] rounded-xl flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-[#012A2B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Competitive Rates</h3>
+        <p class="text-gray-300">Benefit from our competitive interest rates and transparent fee structure.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>
+
+<style>
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-float-delayed {
+    animation: float 3s ease-in-out infinite;
+    animation-delay: 1.5s;
+  }
+
+  @media (max-width: 768px) {
+    .animate-float,
+    .animate-float-delayed {
+      animation: none;
+    }
+  }
+</style>  

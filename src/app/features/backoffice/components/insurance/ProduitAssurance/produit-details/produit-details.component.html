@@ -1,0 +1,57 @@
+<div class="container mx-auto mt-6">
+  <div class="flex justify-center">
+    <div class="w-full max-w-md">
+      <div class="bg-gray-100 shadow-md rounded-lg overflow-hidden">
+        <div class="px-6 py-4 bg-gray-50 border-b border-gray-200 flex justify-between items-center">
+          <h3 class="text-lg font-semibold text-gray-700">Product Details</h3>
+          <div>
+            <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mr-2 focus:outline-none focus:shadow-outline" (click)="editProduit()">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15.828 9 18.7V16a2 2 0 012-2h2.172a.422.422 0 00.3-.121l3-3a.422.422 0 00-.121-.3V9a2 2 0 012-2h2.172a.422.422 0 00.3-.121l3-3a.422.422 0 00-.121-.3V5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15.828 9 18.7V16a2 2 0 012-2h2.172a.422.422 0 00.3-.121l3-3a.422.422 0 00-.121-.3V9a2 2 0 012-2h2.172a.422.422 0 00.3-.121l3-3a.422.422 0 00-.121-.3V5" />
+              </svg>
+              Edit
+            </button>
+            <button class="bg-gray-400 hover:bg-gray-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" (click)="goBack()">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18m-4-4l-4 4m0 0l4 4m-4-4h18" />
+              </svg>
+              Back
+            </button>
+          </div>
+        </div>
+        <div class="p-6">
+          <div *ngIf="loading" class="flex justify-center">
+            <div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-500"></div>
+            <span class="sr-only">Loading...</span>
+          </div>
+
+          <div *ngIf="!loading && produit" class="space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-gray-600 text-sm font-medium mb-2">Product ID:</label>
+                <div class="text-gray-800 font-semibold">{{ produit.idProductAssurance }}</div>
+              </div>
+              <div>
+                <label class="block text-gray-600 text-sm font-medium mb-2">Name:</label>
+                <div class="text-gray-800">{{ produit.nomProduct }}</div>
+              </div>
+              <div>
+                <label class="block text-gray-600 text-sm font-medium mb-2">Description:</label>
+                <div class="text-gray-800">{{ produit.description }}</div>
+              </div>
+              <div>
+                <label class="block text-gray-600 text-sm font-medium mb-2">Product Type:</label>
+                <div class="text-gray-800">{{ produit.typeProduit }}</div>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="!loading && !produit" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+            <strong class="font-bold">Error!</strong>
+            <span class="block sm:inline">No product found with this ID.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,140 @@
+<div class="flip-card" [ngClass]="{ 'flipped': showAddForm }">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-semibold text-gray-900">Insurance Policies List</h2>
+        <button
+          class="bg-lime-300 hover:bg-lime-400 text-black font-medium py-2 px-4 rounded shadow transition transform hover:-translate-y-1"
+          (click)="toggleAddForm()">
+          <i class="fas fa-plus mr-2"></i> Add a new Insurance Policy
+        </button>
+      </div>
+
+      <!-- Table with Pagination -->
+      <div class="overflow-x-auto rounded-lg shadow max-h-[calc(100vh-250px)] overflow-y-auto">
+        <table class="min-w-full bg-white text-black text-sm">
+          <thead class="bg-lime-300 sticky top-0 z-10 text-left">
+            <tr>
+              <th class="px-4 py-3 font-semibold">ID</th>
+              <th class="px-4 py-3 font-semibold">Name</th>
+              <th class="px-4 py-3 font-semibold">Start Date</th>
+              <th class="px-4 py-3 font-semibold">End Date</th>
+              <th class="px-4 py-3 font-semibold">Status</th>
+              <th class="px-4 py-3 font-semibold">Annual Premium</th>
+              <th class="px-4 py-3 font-semibold">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let police of polices.content"
+              class="hover:bg-gray-100 transition-transform hover:translate-x-1"
+            >
+              <td class="px-4 py-3">{{ police.idPoliceAssurance }}</td>
+              <td class="px-4 py-3">{{ police.nom }}</td>
+              <td class="px-4 py-3">{{ police.dateDebut | date:'dd/MM/yyyy' }}</td>
+              <td class="px-4 py-3">{{ police.dateFin | date:'dd/MM/yyyy' }}</td>
+              <td class="px-4 py-3">
+                <span
+                  class="px-2 py-1 rounded text-xs font-semibold"
+                  [ngClass]="{
+                    'bg-green-300 text-black': police.statut === Status.ACTIVE,
+                    'bg-yellow-300 text-black': police.statut === Status.EN_ATTENTE,
+                    'bg-red-300 text-black': police.statut === Status.EXPIREE
+                  }">
+                  {{ police.statut }}
+                </span>
+              </td>
+              <td class="px-4 py-3">{{ police.primeAnnuelle | currency:'EUR' }}</td>
+              <td class="px-4 py-3">
+                <div class="flex gap-2 flex-wrap">
+                  <button
+                    class="bg-white border border-lime-300 text-black text-sm py-1 px-3 rounded hover:bg-lime-100 transition"
+                    (click)="viewPolice(police.idPoliceAssurance)">
+                    <i class="fas fa-eye mr-1"></i> View
+                  </button>
+                  <button
+                    class="bg-white border border-orange-400 text-black text-sm py-1 px-3 rounded hover:bg-orange-100 transition"
+                    (click)="editPolice(police.idPoliceAssurance)">
+                    <i class="fas fa-edit mr-1"></i> Edit
+                  </button>
+                  <button
+                    class="bg-white border border-red-500 text-red-600 text-sm py-1 px-3 rounded hover:bg-red-100 transition"
+                    (click)="deletePolice(police.idPoliceAssurance)">
+                    <i class="fas fa-trash mr-1"></i> Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    <!-- Add/Edit Insurance Policy Form -->
+    <div class="flip-card-back bg-[oklch(0_0_0)] text-white rounded-xl shadow-lg max-w-3xl mx-auto p-6">
+      <div class="mb-6 border-b border-gray-700 pb-4">
+        <h4 class="text-xl font-semibold">New Insurance Policy</h4>
+      </div>
+
+      <form [formGroup]="policeForm" (ngSubmit)="onSubmit()" class="space-y-6">
+        <div class="mb-3">
+          <label class="block text-sm font-medium mb-1">Policy Name</label>
+          <input type="text" formControlName="nom" placeholder="Enter the name of the policy"
+            class="w-full bg-gray-900 text-white border border-gray-600 rounded-md px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-3">
+          <div>
+            <label class="block text-sm font-medium mb-1">Start Date</label>
+            <input type="date" formControlName="dateDebut" title="Start Date" placeholder="Select the start date"
+              class="w-full bg-gray-900 text-white border border-gray-600 rounded-md px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">End Date</label>
+            <input type="date" formControlName="dateFin" title="End Date" placeholder="Select the end date"
+              class="w-full bg-gray-900 text-white border border-gray-600 rounded-md px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="block text-sm font-medium mb-1">Insurance Product</label>
+          <select formControlName="produitAssurance" title="Insurance Product"
+            class="w-full bg-gray-900 text-white border border-gray-600 rounded-md px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">Select an insurance product</option>
+            <option *ngFor="let produit of produits" [value]="produit.idProductAssurance">
+              {{ produit.nomProduct }}
+            </option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-3">
+          <div>
+            <label class="block text-sm font-medium mb-1">Status</label>
+            <select formControlName="statut" title="Select a status"
+              class="w-full bg-gray-900 text-white border border-gray-600 rounded-md px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="">Select a status</option>
+              <option *ngFor="let statut of Status | enumToArray" [value]="statut">
+                {{ statut }}
+              </option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Annual Premium</label>
+            <input type="number" formControlName="primeAnnuelle" placeholder="Enter the annual premium"
+              class="w-full bg-gray-900 text-white border border-gray-600 rounded-md px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-4">
+          <button type="button" (click)="toggleAddForm()"
+            class="bg-gray-600 hover:bg-gray-500 text-white font-medium px-4 py-2 rounded-md">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+          <button type="submit" [disabled]="!policeForm.valid"
+            class="bg-green-600 hover:bg-green-500 text-white font-medium px-4 py-2 rounded-md disabled:opacity-50 disabled:cursor-not-allowed">
+            <i class="fas fa-save"></i> Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

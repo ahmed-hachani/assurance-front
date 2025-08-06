@@ -1,0 +1,224 @@
+/* === Container === */
+.container {
+  max-width: 95%;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  min-height: calc(100vh - 120px);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+/* === Headings === */
+h2, h4 {
+  color: black;
+  font-weight: 600;
+}
+
+/* === Table Styles === */
+.table-container {
+  margin-top: 2rem;
+  max-height: calc(100vh - 250px);
+  overflow-y: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.table {
+  width: 100%;
+  margin-bottom: 0;
+  background-color: white;
+  color: black; /* Ensure table body text is black */
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: #D9FF43;
+  color: black; /* Header text is black */
+}
+
+.table th {
+  background-color: #D9FF43; /* Use your palette color */
+  color: black;
+  font-weight: 600;
+  padding: 12px 15px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 12px 15px;
+  vertical-align: middle;
+  border-top: 1px solid #e9ecef;
+  color: black;
+}
+
+.table tbody tr:hover {
+  background-color: #f5f5f5; /* Light gray for hover */
+  transform: translateX(5px);
+}
+
+
+/* === Buttons === */
+.btn {
+  padding: 6px 12px;
+  font-size: 0.875rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-group {
+  display: flex;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+.btn-primary {
+  background-color: #D9FF43;
+  border-color: #D9FF43;
+  color: black;
+}
+
+.btn-primary:hover,
+.btn-success:hover {
+  background-color: #c2e639;
+  border-color: #c2e639;
+  color: black;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-success {
+  background-color: #D9FF43;
+  border-color: #D9FF43;
+  color: black;
+}
+
+.btn-info {
+  background-color: #ffffff;
+  border: 1px solid #D9FF43;
+  color: black;
+}
+
+.btn-info:hover {
+  background-color: #f4ffd8;
+}
+
+.btn-warning {
+  background-color: #ffffff;
+  border: 1px solid orange;
+  color: black;
+}
+
+.btn-danger {
+  background-color: #ffffff;
+  border: 1px solid red;
+  color: red;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* === Flip Card === */
+.flip-card {
+  perspective: 1000px;
+}
+.flip-card-inner {
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front, .flip-card-back {
+  backface-visibility: hidden;
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+}
+.flip-card-front {
+  z-index: 2;
+}
+.flip-card-back {
+  transform: rotateY(180deg);
+  z-index: 1;
+}
+
+/* === Form Styling === */
+.card {
+  background-color: white;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.form-label {
+  font-weight: 500;
+  color: black;
+  margin-bottom: 0.5rem;
+}
+
+.form-control, .form-select {
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #D9FF43;
+  box-shadow: 0 0 0 0.2rem rgba(217, 255, 67, 0.25);
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* === Responsive === */
+@media (max-width: 992px) {
+  .container {
+    max-width: 100%;
+    margin: 10px;
+    padding: 15px;
+  }
+
+  .btn-group {
+    flex-direction: column;
+  }
+
+  .table td, .table th {
+    padding: 8px;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+}

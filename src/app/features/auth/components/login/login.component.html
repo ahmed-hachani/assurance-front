@@ -1,0 +1,136 @@
+<section class="min-h-screen flex items-center justify-center py-12 bg-gradient-to-r from-black via-black to-[#00E8AE]/50">
+    <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto bg-[#252525] rounded-2xl shadow-2xl overflow-hidden">
+            <div class="flex flex-col lg:flex-row">
+                <!-- Left side with logo -->
+                <div class="lg:w-1/2 p-8 lg:p-12 flex flex-col items-center justify-center bg-[#000000]">
+                    <img src="assets/site_logo_white.svg" 
+                         alt="ForsaFin Logo" 
+                         class="w-30 h-30 object-contain mb-4 animate-float">
+                    <h2 class="text-[#E3FF2F] text-3xl font-bold tracking-wider ">ForsaFin</h2>
+                    
+                    <p class="text-gray-400 text-sm mt-1 font-italic tracking-wide font-semibold" dir="rtl">الفرصة فين ؟ الفرصة عندنا.</p>
+                </div>
+
+                <!-- Right side with login form -->
+                <div class="lg:w-1/2 p-8 lg:p-12 bg-[#000000]">
+                    <div class="max-w-md mx-auto">
+                        <h1 class="text-[#ffffff] text-3xl lg:text-4xl font-bold mb-8">Welcome Back to <span class="text-[#E3FF2F]">ForsaFin</span></h1>
+                        
+                        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-6">
+                            <!-- Email Input -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-300">Email Address</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#E3FF2F]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                        </svg>
+                                    </span>
+                                    <input type="email" 
+                                           formControlName="email"
+                                           class="w-full pl-10 pr-4 py-3 text-white bg-[#1C1C1C] border border-gray-700 rounded-lg focus:border-[#E3FF2F] focus:ring-1 focus:ring-[#E3FF2F] transition-all duration-200" 
+                                           placeholder="Enter your email"
+                                           [ngClass]="{'border-red-500': loginForm.get('email')?.invalid && loginForm.get('email')?.touched}">
+                                </div>
+                                <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" 
+                                     class="text-red-500 text-sm mt-1">
+                                    <span *ngIf="loginForm.get('email')?.errors?.['required']">Email is required</span>
+                                    <span *ngIf="loginForm.get('email')?.errors?.['email']">Please enter a valid email</span>
+                                </div>
+                            </div>
+
+                            <!-- Password Input -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-300">Password</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#E3FF2F]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                        </svg>
+                                    </span>
+                                    <input type="password" 
+                                           formControlName="password"
+                                           class="w-full pl-10 pr-4 py-3 text-white bg-[#1C1C1C] border border-gray-700 rounded-lg focus:border-[#E3FF2F] focus:ring-1 focus:ring-[#E3FF2F] transition-all duration-200" 
+                                           placeholder="Enter your password"
+                                           [ngClass]="{'border-red-500': loginForm.get('password')?.invalid && loginForm.get('password')?.touched}">
+                                </div>
+                                <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" 
+                                     class="text-red-500 text-sm mt-1">
+                                    <span *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</span>
+                                    <span *ngIf="loginForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters</span>
+                                </div>
+                            </div>
+
+                            <!-- Remember Me & Forgot Password -->
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <input type="checkbox" 
+                                           id="remember-me" 
+                                           class="w-4 h-4 border-gray-700 rounded bg-[#1C1C1C] text-[#E3FF2F] focus:ring-[#E3FF2F]">
+                                    <label for="remember-me" class="ml-2 text-sm text-gray-300">Remember me</label>
+                                </div>
+                                <a href="#" class="text-sm text-[#E3FF2F] hover:underline">Forgot password?</a>
+                            </div>
+
+                            <!-- Login Button -->
+                            <button type="submit"
+                                    [disabled]="loginForm.invalid || isLoading"
+                                    class="w-full py-3 px-4 text-[#1C1C1C] font-medium bg-[#E3FF2F] rounded-lg hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-[#E3FF2F] focus:ring-opacity-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center">
+                                <svg *ngIf="isLoading" class="animate-spin -ml-1 mr-3 h-5 w-5 text-[#1C1C1C]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                                {{ isLoading ? 'Signing in...' : 'Sign In' }}
+                            </button>
+
+                            <!-- Error Message -->
+                            <div *ngIf="error" class="mt-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded">
+                                {{ error }}
+                            </div>
+
+                            
+                            <p class="text-center text-gray-300 mt-4">
+                                Don't have an account? 
+                                <a routerLink="/signup" class="text-[#E3FF2F] hover:underline">Sign up</a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .animate-float-delayed {
+      animation: float 3s ease-in-out infinite;
+      animation-delay: 1.5s;
+    }
+    
+    .primary-button:hover {
+      animation: pulse 1s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 232, 174, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(0, 232, 174, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 232, 174, 0); }
+    }
+    
+    @media (max-width: 768px) {
+      .animate-float,
+      .animate-float-delayed {
+        animation: none;
+      }
+    }
+  </style> 

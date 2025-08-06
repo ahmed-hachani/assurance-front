@@ -1,0 +1,113 @@
+.text-neon {
+    color: #E3FF2F;
+    text-shadow: 0 0 10px rgba(227, 255, 47, 0.5);
+}
+
+.btn-neon {
+    background-color: #E3FF2F;
+    transition: all 0.3s ease;
+}
+
+.btn-neon:hover {
+    box-shadow: 0 0 15px rgba(227, 255, 47, 0.5);
+}
+
+input:focus {
+    border-color: #E3FF2F;
+    box-shadow: 0 0 0 1px #E3FF2F;
+}
+
+.number-circle {
+    font-size: 24px;
+    font-weight: bold;
+    color: #E3FF2F;
+    border: 2px solid #E3FF2F;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+/* Container animations */
+.container {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Form elements styling */
+input {
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 2px rgba(227, 255, 47, 0.2);
+}
+
+/* Button styling */
+button[type="submit"] {
+    transition: all 0.3s ease;
+}
+
+button[type="submit"]:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(227, 255, 47, 0.2);
+}
+
+button[type="submit"]:not(:disabled):active {
+    transform: translateY(0);
+}
+
+/* Logo styling */
+img {
+    transition: all 0.3s ease;
+}
+
+img:hover {
+    transform: scale(1.02);
+}
+
+/* Link hover effects */
+a {
+    transition: all 0.2s ease;
+}
+
+a:hover {
+    text-shadow: 0 0 8px rgba(227, 255, 47, 0.4);
+}
+
+/* Checkbox custom styling */
+input[type="checkbox"] {
+    cursor: pointer;
+    border: 2px solid #E3FF2F;
+}
+
+input[type="checkbox"]:checked {
+    background-color: #E3FF2F;
+    border-color: #E3FF2F;
+}
+
+/* Error message animation */
+.text-red-500 {
+    animation: shake 0.4s ease-in-out;
+}
+
+/* Keyframe animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+} 

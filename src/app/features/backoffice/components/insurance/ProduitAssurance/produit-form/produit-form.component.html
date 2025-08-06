@@ -1,0 +1,59 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">{{ isEditMode ? 'Modifier le Produit' : 'Ajouter un Produit' }}</h3>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="produitForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="nomProduct" class="form-label">Nom du Produit</label>
+              <input type="text" class="form-control" id="nomProduct" formControlName="nomProduct"
+                     [ngClass]="{'is-invalid': produitForm.get('nomProduct')?.invalid && produitForm.get('nomProduct')?.touched}">
+              <div class="invalid-feedback" *ngIf="produitForm.get('nomProduct')?.errors?.['required']">
+                Le nom est requis
+              </div>
+              <div class="invalid-feedback" *ngIf="produitForm.get('nomProduct')?.errors?.['minlength']">
+                Le nom doit contenir au moins 3 caractères
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea class="form-control" id="description" formControlName="description" rows="3"
+                        [ngClass]="{'is-invalid': produitForm.get('description')?.invalid && produitForm.get('description')?.touched}"></textarea>
+              <div class="invalid-feedback" *ngIf="produitForm.get('description')?.errors?.['required']">
+                La description est requise
+              </div>
+              <div class="invalid-feedback" *ngIf="produitForm.get('description')?.errors?.['minlength']">
+                La description doit contenir au moins 10 caractères
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="typeProduit" class="form-label">Type de Produit</label>
+              <select class="form-select" id="typeProduit" formControlName="typeProduit"
+                      [ngClass]="{'is-invalid': produitForm.get('typeProduit')?.invalid && produitForm.get('typeProduit')?.touched}">
+                <option value="">Sélectionnez un type</option>
+                <option *ngFor="let type of typeProduitOptions" [value]="type">{{ type }}</option>
+              </select>
+              <div class="invalid-feedback" *ngIf="produitForm.get('typeProduit')?.errors?.['required']">
+                Le type de produit est requis
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn btn-secondary" routerLink="/admin/dashboard/insurance/produits">
+                <i class="fas fa-arrow-left"></i> Retour
+              </button>
+              <button type="submit" class="btn btn-primary" [disabled]="produitForm.invalid">
+                <i class="fas fa-save"></i> {{ isEditMode ? 'Mettre à jour' : 'Ajouter' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

@@ -1,0 +1,225 @@
+<app-navbar></app-navbar>  
+
+<!-- Hero Section -->
+<div class="relative overflow-hidden bg-gradient-to-br from-black to-[#111] text-white ">
+  <!-- Animated crypto icons -->
+  <div class="absolute top-0 left-0 w-full h-full">
+    <!-- Bitcoin icon -->
+    <svg class="absolute opacity-10 animate-float w-32 h-32 left-[10%] top-[10%]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 24c6.627 0 12-5.373 12-12S18.627 0 12 0 0 5.373 0 12s5.373 12 12 12z" fill="#00E8AE"/>
+      <path d="M17.297 10.613c.234-1.57-.959-2.414-2.592-2.977l.53-2.125-1.292-.322-.516 2.07c-.34-.084-.689-.165-1.036-.243l.52-2.083-1.291-.322-.53 2.125c-.282-.064-.56-.127-.83-.194l.001-.007-1.783-.445-.344 1.383s.959.22.939.233c.524.13.619.478.603.753l-.604 2.42c.036.009.083.022.135.042l-.137-.034-.845 3.39c-.064.159-.227.398-.593.307.013.018-.94-.234-.94-.234l-.642 1.478 1.682.42c.313.078.62.16.923.237l-.535 2.148 1.29.322.53-2.126c.353.096.697.184 1.034.267l-.528 2.112 1.292.322.535-2.143c2.208.417 3.869.25 4.568-1.746.564-1.607-.028-2.534-1.19-3.136.847-.196 1.485-.753 1.655-1.904zm-2.963 4.153c-.4 1.607-3.109.739-3.986.52l.711-2.85c.877.219 3.69.652 3.275 2.33zm.4-4.171c-.365 1.464-2.621.72-3.353.537l.645-2.585c.731.182 3.085.522 2.707 2.048z" fill="#FFFFFF"/>
+    </svg>
+    <!-- Ethereum icon -->
+    <svg class="absolute opacity-10 animate-float-delayed w-28 h-28 right-[15%] top-[15%]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 24c6.627 0 12-5.373 12-12S18.627 0 12 0 0 5.373 0 12s5.373 12 12 12z" fill="#D9FF43"/>
+      <path d="M12.373 3v6.652l5.623 2.513L12.373 3z" fill="#000000" fill-opacity="0.6"/>
+      <path d="M12.373 3L6.75 12.165l5.623-2.513V3z" fill="#000000"/>
+      <path d="M12.373 16.476v4.52l5.626-7.79-5.626 3.27z" fill="#000000" fill-opacity="0.6"/>
+      <path d="M12.373 20.996v-4.52l-5.623-3.27 5.623 7.79z" fill="#000000"/>
+      <path d="M12.373 15.43l5.623-3.265-5.623-2.51v5.775z" fill="#000000" fill-opacity="0.2"/>
+      <path d="M6.75 12.165l5.623 3.265V9.655l-5.623 2.51z" fill="#000000" fill-opacity="0.6"/>
+    </svg>
+    <!-- Generic crypto icon -->
+    <svg class="absolute opacity-10 animate-float w-24 h-24 left-[25%] bottom-[20%]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="12" fill="#00E8AE"/>
+      <path d="M7 10.645L12 7l5 3.645L12 14.5 7 10.645zM7 13.355L12 17l5-3.645L12 9.5 7 13.355z" fill="#FFFFFF"/>
+    </svg>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 container mx-auto px-4 py-16 flex flex-col items-center mt-3">
+    <h1 class="text-4xl md:text-5xl font-bold text-center mb-6">Crypto Investment <span class="text-[#D9FF43]">Solutions</span></h1>
+    <p class="text-lg md:text-xl text-gray-300 text-center max-w-2xl mb-10">
+      Secure, transparent, and profitable cryptocurrency investment options tailored to your financial goals
+    </p>
+    <button (click)="startInvesting()" class="bg-[#00E8AE] hover:bg-[#00C094] text-black font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 primary-button">
+      Start Investing
+    </button>
+  </div>
+</div>
+
+<!-- Features -->
+<div class="bg-black text-white py-16">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-12">Investment Features</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Feature 1 -->
+      <div class="bg-[#111] rounded-xl p-6 transform hover:scale-105 transition-transform duration-300">
+        <div class="bg-[#00E8AE] w-12 h-12 rounded-full flex items-center justify-center mb-4 animate-float">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="black"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold mb-2">Major Cryptocurrencies</h3>
+        <p class="text-gray-400">Access to Bitcoin, Ethereum, and other top-performing digital assets with one account</p>
+      </div>
+      
+      <!-- Feature 2 -->
+      <div class="bg-[#111] rounded-xl p-6 transform hover:scale-105 transition-transform duration-300">
+        <div class="bg-[#D9FF43] w-12 h-12 rounded-full flex items-center justify-center mb-4 animate-float-delayed">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.5 18.49L9.5 12.48L13.5 16.48L22 6.92L20.59 5.51L13.5 13.48L9.5 9.48L2 16.99L3.5 18.49Z" fill="black"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold mb-2">Real-Time Market Data</h3>
+        <p class="text-gray-400">Stay informed with up-to-the-minute price charts and market analysis</p>
+      </div>
+      
+      <!-- Feature 3 -->
+      <div class="bg-[#111] rounded-xl p-6 transform hover:scale-105 transition-transform duration-300">
+        <div class="bg-[#00E8AE] w-12 h-12 rounded-full flex items-center justify-center mb-4 animate-float">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1ZM12 11.99H19C18.47 16.11 15.72 19.78 12 20.93V12H5V6.3L12 3.19V11.99Z" fill="black"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold mb-2">Secure Wallet Protection</h3>
+        <p class="text-gray-400">Industry-leading security measures to keep your digital assets safe and protected</p>
+      </div>
+      
+      <!-- Feature 4 -->
+      <div class="bg-[#111] rounded-xl p-6 transform hover:scale-105 transition-transform duration-300">
+        <div class="bg-[#D9FF43] w-12 h-12 rounded-full flex items-center justify-center mb-4 animate-float-delayed">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3C6.95 3 3.15 6.9 3.15 12C3.15 17.1 6.95 21 12 21C17.05 21 20.85 17.1 20.85 12C20.85 6.9 17.05 3 12 3ZM12 19C8.05 19 5.15 15.9 5.15 12C5.15 8.1 8.05 5 12 5C15.95 5 18.85 8.1 18.85 12C18.85 15.9 15.95 19 12 19Z" fill="black"/>
+            <path d="M12 17L16 12H13V7H11V12H8L12 17Z" fill="black"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold mb-2">Expert Advice</h3>
+        <p class="text-gray-400">Get personalized investment strategies from cryptocurrency experts</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Market Trends -->
+<div class="bg-gradient-to-t from-black to-[#111] text-white py-16">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-12">Market Trends</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Bitcoin Card -->
+      <div class="bg-[#111] rounded-xl p-6 overflow-hidden relative transform hover:scale-105 transition-transform duration-300 crypto-card">
+        <div class="flex items-center mb-4">
+          <div class="bg-[#00E8AE] w-10 h-10 rounded-full flex items-center justify-center mr-3">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.297 10.613c.234-1.57-.959-2.414-2.592-2.977l.53-2.125-1.292-.322-.516 2.07c-.34-.084-.689-.165-1.036-.243l.52-2.083-1.291-.322-.53 2.125c-.282-.064-.56-.127-.83-.194l.001-.007-1.783-.445-.344 1.383s.959.22.939.233c.524.13.619.478.603.753l-.604 2.42c.036.009.083.022.135.042l-.137-.034-.845 3.39c-.064.159-.227.398-.593.307.013.018-.94-.234-.94-.234l-.642 1.478 1.682.42c.313.078.62.16.923.237l-.535 2.148 1.29.322.53-2.126c.353.096.697.184 1.034.267l-.528 2.112 1.292.322.535-2.143c2.208.417 3.869.25 4.568-1.746.564-1.607-.028-2.534-1.19-3.136.847-.196 1.485-.753 1.655-1.904zm-2.963 4.153c-.4 1.607-3.109.739-3.986.52l.711-2.85c.877.219 3.69.652 3.275 2.33zm.4-4.171c-.365 1.464-2.621.72-3.353.537l.645-2.585c.731.182 3.085.522 2.707 2.048z" fill="#000000"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold">Bitcoin</h3>
+            <p class="text-gray-400 text-sm">BTC</p>
+          </div>
+        </div>
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-2xl font-bold">$43,256.78</span>
+          <span class="text-[#00E8AE] font-semibold">+4.2%</span>
+        </div>
+        <div class="h-16 bg-[#00E8AE]/10 rounded-lg path-mask"></div>
+      </div>
+
+      <!-- Ethereum Card -->
+      <div class="bg-[#111] rounded-xl p-6 overflow-hidden relative transform hover:scale-105 transition-transform duration-300 crypto-card">
+        <div class="flex items-center mb-4">
+          <div class="bg-[#D9FF43] w-10 h-10 rounded-full flex items-center justify-center mr-3">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.373 3v6.652l5.623 2.513L12.373 3z" fill="#000000" fill-opacity="0.6"/>
+              <path d="M12.373 3L6.75 12.165l5.623-2.513V3z" fill="#000000"/>
+              <path d="M12.373 16.476v4.52l5.626-7.79-5.626 3.27z" fill="#000000" fill-opacity="0.6"/>
+              <path d="M12.373 20.996v-4.52l-5.623-3.27 5.623 7.79z" fill="#000000"/>
+              <path d="M12.373 15.43l5.623-3.265-5.623-2.51v5.775z" fill="#000000" fill-opacity="0.2"/>
+              <path d="M6.75 12.165l5.623 3.265V9.655l-5.623 2.51z" fill="#000000" fill-opacity="0.6"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold">Ethereum</h3>
+            <p class="text-gray-400 text-sm">ETH</p>
+          </div>
+        </div>
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-2xl font-bold">$3,527.92</span>
+          <span class="text-[#00E8AE] font-semibold">+2.8%</span>
+        </div>
+        <div class="h-16 bg-[#D9FF43]/10 rounded-lg path-mask"></div>
+      </div>
+
+      <!-- Solana Card -->
+      <div class="bg-[#111] rounded-xl p-6 overflow-hidden relative transform hover:scale-105 transition-transform duration-300 crypto-card">
+        <div class="flex items-center mb-4">
+          <div class="bg-[#00E8AE] w-10 h-10 rounded-full flex items-center justify-center mr-3">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 14.25H15.75L18 12L15.75 9.75H6L8.25 12L6 14.25Z" fill="#000"/>
+              <path d="M6 7.5H15.75L18 5.25L15.75 3H6L8.25 5.25L6 7.5Z" fill="#000"/>
+              <path d="M6 21H15.75L18 18.75L15.75 16.5H6L8.25 18.75L6 21Z" fill="#000"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold">Solana</h3>
+            <p class="text-gray-400 text-sm">SOL</p>
+          </div>
+        </div>
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-2xl font-bold">$128.15</span>
+          <span class="text-[#00E8AE] font-semibold">+6.5%</span>
+        </div>
+        <div class="h-16 bg-[#00E8AE]/10 rounded-lg path-mask"></div>
+      </div>
+
+      <!-- Cardano Card -->
+      <div class="bg-[#111] rounded-xl p-6 overflow-hidden relative transform hover:scale-105 transition-transform duration-300 crypto-card">
+        <div class="flex items-center mb-4">
+          <div class="bg-[#D9FF43] w-10 h-10 rounded-full flex items-center justify-center mr-3">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3L4 7V17L12 21L20 17V7L12 3Z" stroke="black" stroke-width="2" fill="none"/>
+              <path d="M12 21V12M12 12V3M12 12L4 7M12 12L20 7" stroke="black" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold">Cardano</h3>
+            <p class="text-gray-400 text-sm">ADA</p>
+          </div>
+        </div>
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-2xl font-bold">$0.95</span>
+          <span class="text-red-500 font-semibold">-1.2%</span>
+        </div>
+        <div class="h-16 bg-[#D9FF43]/10 rounded-lg path-mask"></div>
+      </div>
+    </div>
+    
+    <div class="flex justify-center mt-10">
+      <button (click)="viewAllCryptos()" class="bg-transparent border-2 border-[#D9FF43] hover:bg-[#D9FF43]/20 text-white font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 primary-button">
+        View All Cryptocurrencies
+      </button>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>
+
+<style>
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-float-delayed {
+    animation: float 3s ease-in-out infinite;
+    animation-delay: 1.5s;
+  }
+
+  .path-mask {
+    clip-path: polygon(0 100%, 10% 80%, 20% 90%, 30% 70%, 40% 85%, 50% 60%, 60% 75%, 70% 55%, 80% 70%, 90% 50%, 100% 60%, 100% 100%);
+  }
+
+  @media (max-width: 768px) {
+    .animate-float,
+    .animate-float-delayed {
+      animation: none;
+    }
+  }
+</style>

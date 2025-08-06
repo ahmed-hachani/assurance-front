@@ -1,0 +1,192 @@
+<!-- page Container - Full Width -->
+<div class="h-full w-full text-white overflow-auto ">
+  <!-- main content with proper spacing -->
+  <div class="p-8">
+    <!--  Header -->
+    
+    <div class="dashboard-header flex justify-between items-center p-6 bg-[#00E8AE] rounded-3xl mx-1">
+      <div class="mb-4 flex justify-between items-center">
+        <h1 class="text-xl font-semibold text-black">Profile</h1>
+      </div>
+
+      <!-- Day/Night Toggle Button -->
+      <div class="flex items-center space-x-4">
+          
+        <button 
+          (click)="toggleTheme()" 
+          class="p-3 rounded-full bg-black dark:bg-white border-2 border-[#012A2B] dark:border-[#012A2B] flex items-center justify-center cursor-pointer shadow-md hover:scale-105 transition-transform"
+          id="theme-toggle-button"
+          aria-label="Toggle theme">
+          <!-- Sun icon (shows in dark mode) -->
+          <svg *ngIf="isDarkMode" class="w-6 h-6 text-[#00E8AE]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shows in light mode) -->
+          <svg *ngIf="!isDarkMode" class="w-6 h-6 text-[#00E8AE]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+      
+    </div>
+
+    
+    
+    <!-- stats cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 mt-8">
+      
+      
+      <div class="bg-[#111111] rounded-xl p-5 border border-[#222222]">
+        <div class="flex items-center gap-4">
+          <div class="h-10 w-10 rounded-full bg-[#00E8AE]/10 flex items-center justify-center">
+            <svg class="w-5 h-5 text-[#00E8AE]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-gray-400 text-sm">Account Status</h3>
+            <p class="text-white text-xl font-bold">Verified</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-[#111111] rounded-xl p-5 border border-[#222222]">
+        <div class="flex items-center gap-4">
+          <div class="h-10 w-10 rounded-full bg-[#00E8AE]/10 flex items-center justify-center">
+            <svg class="w-5 h-5 text-[#00E8AE]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-gray-400 text-sm">Last Activity</h3>
+            <p class="text-white text-xl font-bold">Today</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- information and settings sections -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+   
+      <div class="lg:col-span-2 space-y-6">
+        
+        <div class="bg-[#111111] rounded-xl p-6 border border-[#222222]">
+          <h2 class="text-xl font-bold text-[#00E8AE] mb-6">Personal Information</h2>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <h3 class="text-sm text-gray-400 mb-1">Full Name</h3>
+              <p class="text-white">John Doe</p>
+            </div>
+            
+            <div>
+              <h3 class="text-sm text-gray-400 mb-1">Email Address</h3>
+              <p class="text-white">john.doe&#64;example.com</p>
+            </div>
+            
+            <div>
+              <h3 class="text-sm text-gray-400 mb-1">Phone Number</h3>
+              <p class="text-white">+1 (234) 567-890</p>
+            </div>
+            
+            <div>
+              <h3 class="text-sm text-gray-400 mb-1">Date of Birth</h3>
+              <p class="text-white">January 15, 1985</p>
+            </div>
+            
+            <div>
+              <h3 class="text-sm text-gray-400 mb-1">Address</h3>
+              <p class="text-white">123 Main Street, New York, NY 10001</p>
+            </div>
+            
+            <div>
+              <h3 class="text-sm text-gray-400 mb-1">National ID (CIN)</h3>
+              <p class="text-white">123456789</p>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+      
+  
+      <div class="space-y-6">
+        
+        <div class="bg-[#111111] rounded-xl p-6 border border-[#222222]">
+          <h2 class="text-xl font-bold text-[#00E8AE] mb-6">Security Settings</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <h3 class="text-white">Password</h3>
+                <button class="text-sm text-[#00E8AE] hover:underline">Change</button>
+              </div>
+              <p class="text-gray-400 text-sm">Last changed 30 days ago</p>
+            </div>
+            
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <h3 class="text-white">Two-Factor Authentication</h3>
+                <div class="relative inline-block w-12 align-middle select-none">
+                  <input type="checkbox" name="toggle" id="toggle" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-gray-300 appearance-none cursor-pointer checked:right-0 checked:border-[#00E8AE]" checked />
+                  <label for="toggle" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+                </div>
+              </div>
+              <p class="text-gray-400 text-sm">Protection enabled via SMS</p>
+            </div>
+            
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <h3 class="text-white">Login Alerts</h3>
+                <div class="relative inline-block w-12 align-middle select-none">
+                  <input type="checkbox" name="toggle2" id="toggle2" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-gray-300 appearance-none cursor-pointer checked:right-0 checked:border-[#00E8AE]" checked />
+                  <label for="toggle2" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+                </div>
+              </div>
+              <p class="text-gray-400 text-sm">Notified when new login detected</p>
+            </div>
+          </div>
+        </div>
+        
+
+        <div class="bg-[#111111] rounded-xl p-6 border border-[#222222]">
+          <h2 class="text-xl font-bold text-[#00E8AE] mb-6">Account Preferences</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <h3 class="text-white">Language</h3>
+                <button class="flex items-center text-gray-400 hover:text-white">
+                  <span>English</span>
+                  <svg class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <h3 class="text-white">Notifications</h3>
+                <div class="relative inline-block w-12 align-middle select-none">
+                  <input type="checkbox" name="toggle3" id="toggle3" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-gray-300 appearance-none cursor-pointer checked:right-0 checked:border-[#00E8AE]" checked />
+                  <label for="toggle3" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+                </div>
+              </div>
+              <p class="text-gray-400 text-sm">Receive updates and offers</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .toggle-checkbox:checked {
+    right: 0;
+    border-color: #00E8AE;
+  }
+  .toggle-checkbox:checked + .toggle-label {
+    background-color: #00E8AE;
+  }
+</style>

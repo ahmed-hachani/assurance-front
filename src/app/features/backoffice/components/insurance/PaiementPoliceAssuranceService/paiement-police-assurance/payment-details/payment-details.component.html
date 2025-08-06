@@ -1,0 +1,68 @@
+<!-- payment-details/payment-details.component.html -->
+<div class="container mt-4">
+  <div *ngIf="isLoading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="payment" class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h2>Payment Details</h2>
+      <div>
+        <button class="btn btn-warning me-2" (click)="editPayment()">Edit</button>
+        <button class="btn btn-secondary" (click)="goBack()">Back to List</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <h5>Payment Information</h5>
+          <ul class="list-group">
+            <li class="list-group-item">
+              <strong>ID:</strong> {{ payment.idPaiementPoliceAssurance }}
+            </li>
+            <li class="list-group-item">
+              <strong>Amount:</strong> {{ payment.montant | currency }}
+            </li>
+            <li class="list-group-item">
+              <strong>Payment Date:</strong> {{ payment.datePaiement | date:'mediumDate' }}
+            </li>
+            <li class="list-group-item">
+              <strong>Status:</strong>
+              <span class="badge ms-2" [ngClass]="{
+                'bg-success': payment.statut.toUpperCase() === 'PAID',
+                'bg-warning': payment.statut.toUpperCase() === 'PENDING',
+                'bg-danger': payment.statut.toUpperCase() === 'FAILED'
+              }">
+                {{ payment.statut }}
+              </span>
+            </li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <h5>Produit Assurance Information</h5>
+          <ul class="list-group" *ngIf="payment.produitAssurance">
+            <li class="list-group-item">
+              <strong>Produit Assurance Name:</strong> {{ payment.produitAssurance.nomProduct }}
+            </li>
+            <li class="list-group-item">
+              <strong>Type:</strong> {{ payment.produitAssurance.typeProduit }}
+            </li>
+            <li class="list-group-item">
+              <strong>Description:</strong> {{ payment.produitAssurance.description }}
+            </li>
+            
+          </ul>
+          <div *ngIf="!payment.produitAssurance" class="alert alert-info">
+            No policy information available
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

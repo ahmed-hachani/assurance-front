@@ -1,0 +1,6 @@
+export enum StatutDemande {
+    EN_ATTENTE_VERIFICATION = 'EN_ATTENTE_VERIFICATION',
+    VERIFIE = 'VERIFIE',
+    ACCEPTE = 'ACCEPTE',
+    REFUSE = 'REFUSE'
+  }

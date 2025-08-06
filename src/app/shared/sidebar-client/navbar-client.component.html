@@ -1,0 +1,444 @@
+<aside class="flex">
+ 
+    <div class="flex flex-col h-screen py-6 overflow-y-auto bg-gradient-to-b from-black to-[#0A0A0A] border-r border-[#D9FF43]/5">
+        <nav class="flex flex-col flex-1 min-h-0">
+            <!-- Logo section -->
+            <a href="/dashboard-client" class="flex items-center justify-center px-6 mb-8">
+                <div class="p-2 rounded-xl bg-[#D9FF43]/10">
+                    <img class="w-4 h-4" [src]="logoPath" alt="ForsaFin Logo">
+                </div>
+                <span class="ml-3 text-[#D9FF43] text-xl font-semibold tracking-wide">ForsaFin</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="space-y-2 px-4">
+                <!-- Profile -->
+                <a (click)="toggleSection('profile', $event)" 
+                   [ngClass]="{'!bg-[#D9FF43] !text-black !border-[#D9FF43]': isActive('profile')}"
+                   class="flex items-center w-full p-3 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-lg ">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                            <path d="M400-483.33q-66 0-109.67-43.67-43.66-43.67-43.66-109.67t43.66-109.66Q334-790 400-790t109.67 43.67q43.66 43.66 43.66 109.66T509.67-527Q466-483.33 400-483.33ZM80-162.67v-100q0-34.33 17.33-62.66 17.34-28.34 49.34-43.34 65-30 127.33-45.33 62.33-15.33 126-15.33h12.33q6.34 0 11.67.66-6.67 15.34-10.5 30.84t-6.17 35.16H400q-62.33 0-118.17 14.34Q226-334 174.67-308.67q-13.67 7-20.84 19.67-7.16 12.67-7.16 26.33v33.34H410q5.33 19 13.33 35.5T442-162.67H80Z"/></svg>
+                    </div>
+                    <div class="ml-3">
+                        <span class="font-medium" [ngClass]="{'text-black': isActive('profile'), 'text-gray-300 group-hover:text-black': !isActive('profile')}">Profile</span>
+                        <p class="text-xs" [ngClass]="{'text-gray-700': isActive('profile'), 'text-gray-500 group-hover:text-gray-700': !isActive('profile')}">Manage your profile</p>
+                    </div>
+                </a>
+
+                <!-- Banking -->
+                <a (click)="toggleSection('Bank Accounts', $event)" 
+                   [ngClass]="{'!bg-[#D9FF43] !text-black !border-[#D9FF43]': isActive('Bank Accounts')}"
+                   class="flex items-center w-full p-3 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                    <div class="flex items-center justify-center w-10 h-10 ">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" [ngClass]="{'text-black': isActive('Bank Accounts'), 'text-gray-400 group-hover:text-black': !isActive('Bank Accounts')}">
+                            <path d="M200-280v-280h80v280h-80Zm240 0v-280h80v280h-80ZM80-120v-80h800v80H80Zm600-160v-280h80v280h-80ZM80-640v-80l400-200 400 200v80H80Zm178-80h444-444Zm0 0h444L480-830 258-720Z"/>                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <span class="font-medium" [ngClass]="{'text-black': isActive('Bank Accounts'), 'text-gray-300 group-hover:text-black': !isActive('Bank Accounts')}">Banking</span>
+                        <p class="text-xs" [ngClass]="{'text-gray-700': isActive('Bank Accounts'), 'text-gray-500 group-hover:text-gray-700': !isActive('Bank Accounts')}">View our services</p>
+                    </div>
+                </a>
+
+                <!-- Credits -->
+                <a (click)="toggleSection('Credits', $event)" 
+                   [ngClass]="{'!bg-[#D9FF43] !text-black !border-[#D9FF43]': isActive('Credits')}"
+                   class="flex items-center w-full p-3 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                    <div class="flex items-center justify-center w-10 h-10 ">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" [ngClass]="{'text-black': isActive('Credits'), 'text-gray-400 group-hover:text-black': !isActive('Credits')}"><path d="M441-120v-86q-53-12-91.5-46T293-348l74-30q15 48 44.5 73t77.5 25q41 0 69.5-18.5T587-356q0-35-22-55.5T463-458q-86-27-118-64.5T313-614q0-65 42-101t86-41v-84h80v84q50 8 82.5 36.5T651-650l-74 32q-12-32-34-48t-60-16q-44 0-67 19.5T393-614q0 33 30 52t104 40q69 20 104.5 63.5T667-358q0 71-42 108t-104 46v84h-80Z"/></svg>
+                    </div>
+                    <div class="ml-3">
+                        <span class="font-medium" [ngClass]="{'text-black': isActive('Credits'), 'text-gray-300 group-hover:text-black': !isActive('Credits')}">Credits</span>
+                        <p class="text-xs" [ngClass]="{'text-gray-700': isActive('Credits'), 'text-gray-500 group-hover:text-gray-700': !isActive('Credits')}">Manage your loans</p>
+                    </div>
+                </a>
+
+                <!-- Guarantees -->
+                <a (click)="toggleSection('Guarantees', $event)" 
+                   [ngClass]="{'!bg-[#D9FF43] !text-black !border-[#D9FF43]': isActive('Guarantees')}"
+                   class="flex items-center w-full p-3 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                    <div class="flex items-center justify-center w-10 h-10 ">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" [ngClass]="{'text-black': isActive('Guarantees'), 'text-gray-400 group-hover:text-black': !isActive('Guarantees')}">
+                            <path d="M475-160q4 0 8-2t6-4l328-328q12-12 17.5-27t5.5-30q0-16-5.5-30.5T817-607L647-777q-11-12-25.5-17.5T591-800q-15 0-30 5.5T534-777l-11 11 74 75q15 14 22 32t7 38q0 42-28.5 70.5T527-522q-20 0-38.5-7T456-550l-75-74-175 175q-3 3-4.5 6.5T200-435q0 8 6 14.5t14 6.5q4 0 8-2t6-4l136-136 56 56-135 136q-3 3-4.5 6.5T285-350q0 8 6 14t14 6q4 0 8-2t6-4l136-135 56 56-135 136q-3 2-4.5 6t-1.5 8q0 8 6 14t14 6q4 0 7.5-1.5t6.5-4.5l136-135 56 56-136 136q-3 3-4.5 6.5T454-180q0 8 6.5 14t14.5 6Zm-1 80q-37 0-65.5-24.5T375-166q-34-5-57-28t-28-57q-34-5-56.5-28.5T206-336q-38-5-62-33t-24-66q0-20 7.5-38.5T149-506l232-231 131 131q2 3 6 4.5t8 1.5q9 0 15-5.5t6-14.5q0-4-1.5-8t-4.5-6L398-777q-11-12-25.5-17.5T342-800q-15 0-30 5.5T285-777L144-635q-9 9-15 21t-8 24q-2 12 0 24.5t8 23.5l-58 58q-17-23-25-50.5T40-590q2-28 14-54.5T87-692l141-141q24-23 53.5-35t60.5-12q31 0 60.5 12t52.5 35l11 11 11-11q24-23 53.5-35t60.5-12q31 0 60.5 12t52.5 35l169 169q23 23 35 53t12 61q0 31-12 60.5T873-437L545-110q-14 14-32.5 22T474-80Zm-99-560Z"/></svg>                    </div>
+                    <div class="ml-3">
+                        <span class="font-medium" [ngClass]="{'text-black': isActive('Guarantees'), 'text-gray-300 group-hover:text-black': !isActive('Guarantees')}">Guarantees</span>
+                        <p class="text-xs" [ngClass]="{'text-gray-700': isActive('Guarantees'), 'text-gray-500 group-hover:text-gray-700': !isActive('Guarantees')}">Manage guarantees</p>
+                    </div>
+                </a>
+
+                <!-- Investments -->
+                <a (click)="toggleSection('Investments', $event)" 
+                   [ngClass]="{'!bg-[#D9FF43] !text-black !border-[#D9FF43]': isActive('Investments')}"
+                   class="flex items-center w-full p-3 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                    <div class="flex items-center justify-center w-10 h-10 ">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                            <path d="M366.67-120v-86.67H240v-66.66h86.67v-413.34H240v-66.66h126.67V-840h66.66v86.67h100V-840H600v90.33q53.33 12 86.67 54.17Q720-653.33 720-600q0 28.33-10.67 55.5-10.66 27.17-30.66 48.83 37.66 20.34 59.5 56.67Q760-402.67 760-360q0 63.33-44.67 108.33-44.66 45-108.66 45H600V-120h-66.67v-86.67h-100V-120h-66.66Z"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3 select-none cursor-pointer">
+                        <span class="font-medium" [ngClass]="{'text-black': isActive('Investments'), 'text-gray-300': !isActive('Investments')}">Investments</span>
+                        <p class="text-xs text-gray-500">Manage investments</p>
+                    </div>
+                </a>
+
+                <!-- Insurance -->
+                <a (click)="toggleSection('Insurance', $event)" 
+                   [ngClass]="{'!bg-[#D9FF43] !text-black !border-[#D9FF43]': isActive('Insurance')}"
+                   class="flex items-center w-full p-3 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                    <div class="flex items-center justify-center w-10 h-10 ">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" >
+                            <path d="m385.67-412 35.66-114.67-94-74h115.34L480-717.33l36.67 116.66h116l-94.34 74 35 114.67L480-483l-94.33 71Zm-143 372v-305.67Q200-391 180-446.33 160-501.67 160-560q0-135.33 92.33-227.67Q344.67-880 480-880q135.33 0 227.67 92.33Q800-695.33 800-560q0 58.33-20 113.67-20 55.33-62.67 100.66V-40L480-119.33 242.67-40ZM480-306.67q106 0 179.67-73.66Q733.33-454 733.33-560q0-106-73.66-179.67Q586-813.33 480-813.33q-106 0-179.67 73.66Q226.67-666 226.67-560q0 106 73.66 179.67Q374-306.67 480-306.67Zm-170.67 171L480-186l170.67 50.33V-291q-38.34 26-82.5 38.5Q524-240 480-240t-88.17-12.5q-44.16-12.5-82.5-38.5v155.33Zm170.67-78Z"/></svg>
+                    </div>
+                    <div class="ml-3 select-none cursor-pointer">
+                        <span class="font-medium" [ngClass]="{'text-black': isActive('Insurance'), 'text-gray-300': !isActive('Insurance')}">Insurance</span>
+                        <p class="text-xs text-gray-500">View insurance</p>
+                    </div>
+                </a>
+
+                <!-- Logout -->
+                <div class="absolute bottom-0 left-0 w-full p-4">
+                    <a (click)="logout()" 
+                       class="flex items-center w-full p-3 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                        <div class="flex items-center justify-center w-10 h-10">
+                            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" [ngClass]="{'text-gray-400 group-hover:text-black': true}">
+                                <path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h280v80H200Zm440-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z"/>
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <span class="font-medium text-gray-300 group-hover:text-black">Logout</span>
+                            <p class="text-xs text-gray-500 group-hover:text-gray-700">Sign out of your account</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Expanded sidebars container -->
+    <div class="relative">
+        <!-- Profile expanded -->
+        <div *ngIf="isExpanded('profile')" class="absolute left-0 h-screen px-6 py-6 overflow-y-auto sm:w-65 w-60 bg-black border-r border-[#D9FF43]/5">
+            <div class="relative mb-3">
+                <div class="relative">
+                    <input type="text" 
+                           placeholder="Search in profile..." 
+                           class="w-full px-4 py-2.5 text-sm text-gray-300 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-[#D9FF43] focus:ring-1 focus:ring-[#D9FF43] transition-colors duration-200 pl-10"
+                    >
+                    <svg class="w-5 h-5 absolute left-3 top-2.5 text-gray-400" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <nav class="space-y-2">
+                <div class="pb-2">
+                    <h2 class="px-3 text-sm font-semibold text-gray-400 uppercase tracking-wider">Profile Options</h2>
+                    <div class="mt-3 space-y-1">
+                        <a [routerLink]="['/dashboard-client/profile']" 
+                           routerLinkActive="!bg-[#D9FF43] !text-black !border-[#D9FF43]"
+                           [routerLinkActiveOptions]="{exact: true}"
+                           class="flex items-center px-3 py-2.5 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                            <div class="flex items-center justify-center w-8 h-8 ">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 -960 960 960" >
+                                    <path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Z"/>
+                                </svg>
+                            </div>
+                            <span class="ml-3 text-sm font-medium">Profile Overview</span>
+                        </a>
+
+                        <a [routerLink]="['/dashboard-client/change-bank-account-password']" 
+                           routerLinkActive="!bg-[#D9FF43] !text-black !border-[#D9FF43]"
+                           [routerLinkActiveOptions]="{exact: true}"
+                           class="flex items-center px-3 py-2.5 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                            <div class="flex items-center justify-center w-8 h-8 ">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 -960 960 960" >
+                                    <path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"/>
+                                </svg>
+                            </div>
+                            <span class="ml-3 text-sm font-medium">Change bank account password</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Banking expanded -->
+        <div *ngIf="isExpanded('Bank Accounts')" class="absolute left-0 h-screen px-6 py-6 overflow-y-auto sm:w-65 w-60 bg-black border-r border-[#D9FF43]/5">
+            <div class="relative mb-6">
+                <div class="relative">
+                    <input type="text" 
+                           placeholder="Search banking services..." 
+                           class="w-full px-4 py-2.5 text-sm text-gray-300 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-[#D9FF43] focus:ring-1 focus:ring-[#D9FF43] transition-colors duration-200 pl-10"
+                    >
+                    <svg class="w-5 h-5 absolute left-3 top-2.5 text-gray-400" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Bank accounts options expanded -->
+            <nav class="space-y-4">
+                <div class="pb-3">
+                    <h2 class="px-3 text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">Bank Accounts</h2>
+                    <div class="mt-3 space-y-1">
+                        <a routerLink="/dashboard-client/bank-accounts" 
+                           routerLinkActive="!bg-[#D9FF43] !text-black !border-[#D9FF43]"
+                           [routerLinkActiveOptions]="{exact: true}"
+                           class="flex items-center px-3 py-2.5 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                           <svg class="w-5 h-5 text-gray-400 group-hover:text-black" fill="currentColor" viewBox="0 -960 960 960">
+                               <path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z"/>
+                           </svg>
+                           <span class="ml-2 text-sm font-medium">Accounts Overview</span>
+                        </a>
+                        <p class="text-xs text-gray-500 ml-10 mt-1">View your active accounts</p>
+                    </div>
+
+                    <div class="mt-3 space-y-1">
+                        <a routerLink="/dashboard-client/create-bank-account" 
+                           routerLinkActive="!bg-[#D9FF43] !text-black !border-[#D9FF43]"
+                           [routerLinkActiveOptions]="{exact: true}"
+                           class="flex items-center px-3 py-2.5 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                           <svg class="w-5 h-5 text-gray-400 group-hover:text-black" fill="currentColor" viewBox="0 -960 960 960">
+                            <path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/>
+                           </svg>
+                           <span class="ml-2 text-sm font-medium">Create a new account</span>
+                        </a>
+                        <p class="text-xs text-gray-500 ml-10 mt-1">Open a new account</p>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Transactions expanded -->
+            <nav class="space-y-2 mt-4">
+                <div class="pb-2">
+                    <h2 class="px-3 text-sm font-semibold text-gray-400 uppercase tracking-wider">Transactions</h2>
+                    <div class="mt-3 space-y-1">
+                        <a routerLink="/dashboard-client/bank-accounts-transactions" 
+                           routerLinkActive="!bg-[#D9FF43] !text-black !border-[#D9FF43]"
+                           [routerLinkActiveOptions]="{exact: true}"
+                           class="flex items-center px-3 py-2.5 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                            <svg class="w-5 h-5 text-gray-400 group-hover:text-black" fill="currentColor" viewBox="0 -960 960 960">
+                                <path d="M480-80q-155 0-269-103T82-440h81q15 121 105.5 200.5T480-160q134 0 227-93t93-227q0-134-93-227t-227-93q-86 0-159.5 42.5T204-640h116v80H88q29-140 139-230t253-90q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm112-232L440-464v-216h80v184l128 128-56 56Z"/>
+                            </svg>
+                            <span class="ml-2 text-sm font-medium">Transactions Overview</span>
+                        </a>
+                        <p class="text-xs text-gray-500 ml-10 mt-1 ">Check transactions history</p>
+                    </div>
+
+                    <div class="mt-3 space-y-1">
+                        <a routerLink="/dashboard-client/transactions-services" 
+                           routerLinkActive="!bg-[#D9FF43] !text-black !border-[#D9FF43]"
+                           [routerLinkActiveOptions]="{exact: true}"
+                           class="flex items-center px-3 py-2.5 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                            <svg class="w-5 h-5 text-gray-400 group-hover:text-black" fill="currentColor" viewBox="0 -960 960 960">
+                                <path d="M200-280v-280h80v280h-80Zm240 0v-280h80v280h-80ZM80-120v-80h800v80H80Zm600-160v-280h80v280h-80ZM80-640v-80l400-200 400 200v80H80Zm178-80h444-444Zm0 0h444L480-830 258-720Z"/>
+                            </svg>
+                            <span class="ml-2 text-sm font-medium">Transactions Services</span>
+                        </a>
+                        <p class="text-xs text-gray-500 ml-10 mt-1">Money transfer</p>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Credits expanded -->
+        <div *ngIf="isExpanded('Credits')" class="absolute left-0 h-screen px-6 py-6 overflow-y-auto sm:w-65 w-60 bg-black border-r border-[#D9FF43]/5">
+            <div class="relative mb-6">
+                <div class="relative">
+                    <input type="text" 
+                           placeholder="Search credits..." 
+                           class="w-full px-4 py-2.5 text-sm text-gray-300 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-[#D9FF43] focus:ring-1 focus:ring-[#D9FF43] transition-colors duration-200 pl-10"
+                    >
+                    <svg class="w-5 h-5 absolute left-3 top-2.5 text-gray-400" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Credits options expanded -->
+            <nav class="space-y-4">
+                <div class="pb-3">
+                    <h2 class="px-3 text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">Credit Options</h2>
+                    <div class="mt-3 space-y-1">
+                        <a routerLink="/dashboard/credits" 
+                           routerLinkActive="!bg-[#D9FF43] !text-black !border-[#D9FF43]"
+                           [routerLinkActiveOptions]="{exact: true}"
+                           class="flex items-center px-3 py-2.5 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                           <svg class="w-5 h-5 text-gray-400 group-hover:text-black" fill="currentColor" viewBox="0 -960 960 960">
+                               <path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z"/>
+                           </svg>
+                           <span class="ml-2 text-sm font-medium">Credit Overview</span>
+                        </a>
+                        <p class="text-xs text-gray-500 ml-10 mt-1">View your active credits</p>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Credit Requests expanded -->
+            <nav class="space-y-2 mt-4">
+                <div class="pb-2">
+                    <h2 class="px-3 text-sm font-semibold text-gray-400 uppercase tracking-wider">Credit Requests</h2>
+                    <div class="mt-3 space-y-1">
+                        <a routerLink="/dashboard/credit-requests" 
+                           routerLinkActive="!bg-[#D9FF43] !text-black !border-[#D9FF43]"
+                           [routerLinkActiveOptions]="{exact: true}"
+                           class="flex items-center px-3 py-2.5 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                            <svg class="w-5 h-5 text-gray-400 group-hover:text-black" fill="currentColor" viewBox="0 -960 960 960">
+                                <path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z"/>
+                            </svg>
+                            <span class="ml-2 text-sm font-medium">Requests Overview</span>
+                        </a>
+                        <p class="text-xs text-gray-500 ml-10 mt-1">Check the status of your credit requests</p>
+                        <a routerLink="/dashboard/credits/apply-for-credit" 
+                           routerLinkActive="!bg-[#D9FF43] !text-black !border-[#D9FF43]"
+                           [routerLinkActiveOptions]="{exact: true}"
+                           class="flex items-center px-3 py-2.5 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                            <svg class="w-5 h-5 text-gray-400 group-hover:text-black" fill="currentColor" viewBox="0 -960 960 960">
+                                <path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/>
+                            </svg>
+                            <span class="ml-2 text-sm font-medium">Apply for Credit</span>
+                        </a>
+                        <p class="text-xs text-gray-500 ml-10 mt-1">Submit for credit</p>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Remboursement expanded -->
+            <nav class="space-y-2 mt-4">
+                <div class="pb-2">
+                    <h2 class="px-3 text-sm font-semibold text-gray-400 uppercase tracking-wider">Remboursement</h2>
+                    <div class="mt-3 space-y-1">
+                        <a routerLink="/dashboard/Make-remboursement" 
+                           routerLinkActive="!bg-[#D9FF43] !text-black !border-[#D9FF43]"
+                           [routerLinkActiveOptions]="{exact: true}"
+                           class="flex items-center px-3 py-2.5 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                           <svg class="w-5 h-5 text-gray-400 group-hover:text-black" fill="currentColor" viewBox="0 -960 960 960">
+                            <path d="M560-440q-50 0-85-35t-35-85q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35ZM280-320q-33 0-56.5-23.5T200-400v-320q0-33 23.5-56.5T280-800h560q33 0 56.5 23.5T920-720v320q0 33-23.5 56.5T840-320H280Zm80-80h400q0-33 23.5-56.5T840-480v-160q-33 0-56.5-23.5T760-720H360q0 33-23.5 56.5T280-640v160q33 0 56.5 23.5T360-400Zm440 240H120q-33 0-56.5-23.5T40-240v-440h80v440h680v80ZM280-400v-320 320Z"/>
+                        </svg>
+                            <span class="ml-2 text-sm font-medium">Make a Remboursement</span>
+                        </a>
+                        <p class="text-xs text-gray-500 ml-10 mt-1">Make a remboursement</p>
+                        <a routerLink="/dashboard/credits/overview-credit-remboursements" 
+                           routerLinkActive="!bg-[#D9FF43] !text-black !border-[#D9FF43]"
+                           [routerLinkActiveOptions]="{exact: true}"
+                           class="flex items-center px-3 py-2.5 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                           <svg class="w-5 h-5 text-gray-400 group-hover:text-black" fill="currentColor" viewBox="0 -960 960 960">
+                            <path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z"/>
+                            </svg>
+                            <span class="ml-2 text-sm font-medium">Credit Remboursements</span>
+                        </a>
+                        <p class="text-xs text-gray-500 ml-10 mt-1">View your remboursements</p>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Guarantees expanded -->
+        <div *ngIf="isExpanded('Guarantees')" class="absolute left-0 h-screen px-6 py-6 overflow-y-auto sm:w-65 w-60 bg-black border-r border-[#D9FF43]/5">
+            <div class="relative mb-6">
+                <div class="relative">
+                    <input type="text" 
+                           placeholder="Search guarantees..." 
+                           class="w-full px-4 py-2.5 text-sm text-gray-300 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-[#D9FF43] focus:ring-1 focus:ring-[#D9FF43] transition-colors duration-200 pl-10"
+                    >
+                    <svg class="w-5 h-5 absolute left-3 top-2.5 text-gray-400" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </div>
+            </div>
+
+           
+            <nav class="space-y-4">
+                <!-- Guarantees Requests expanded -->
+                <div class="pb-3">
+                    <h2 class="px-3 text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">Guarantees Requests</h2>
+                    <div class="mt-3 space-y-1">
+                        <a routerLink="/dashboard-client/create-guarantee-request" 
+                           routerLinkActive="!bg-[#D9FF43] !text-black !border-[#D9FF43]"
+                           [routerLinkActiveOptions]="{exact: true}"
+                           class="flex items-center px-3 py-2.5 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                           <svg class="w-5 h-5 text-gray-400 group-hover:text-black" fill="currentColor" viewBox="0 -960 960 960">
+                            <path d="M120-160q-33 0-56.5-23.5T40-240v-480q0-33 23.5-56.5T120-800h720q33 0 56.5 23.5T920-720v480q0 33-23.5 56.5T840-160H120Zm0-80h720v-480H120v480Zm20-120h50v-140l102 140h48v-240h-50v140L190-600h-50v240Zm240 0h160v-50H440v-44h100v-50H440v-46h100v-50H380v240Zm240 0h160q17 0 28.5-11.5T820-400v-200h-50v180h-44v-140h-50v140h-46v-180h-50v200q0 17 11.5 28.5T620-360ZM120-240v-480 480Z"/>                           </svg>
+                           <span class="ml-2 text-sm font-medium">New guarantee request</span>
+                        </a>
+                        <p class="text-xs text-gray-500 ml-10 mt-1">Create a guarantee request</p>
+                    </div>
+
+                    <div class="mt-3 space-y-1">
+                        <a routerLink="/dashboard-client/my-guarantee-requests-pending" 
+                           routerLinkActive="!bg-[#D9FF43] !text-black !border-[#D9FF43]"
+                           [routerLinkActiveOptions]="{exact: true}"
+                           class="flex items-center px-3 py-2.5 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                            <svg class="w-5 h-5 text-gray-400 group-hover:text-black" fill="currentColor" viewBox="0 -960 960 960">
+                                <path d="M680-80q-83 0-141.5-58.5T480-280q0-83 58.5-141.5T680-480q83 0 141.5 58.5T880-280q0 83-58.5 141.5T680-80Zm67-105 28-28-75-75v-112h-40v128l87 87Zm-547 65q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h167q11-35 43-57.5t70-22.5q40 0 71.5 22.5T594-840h166q33 0 56.5 23.5T840-760v250q-18-13-38-22t-42-16v-212h-80v120H280v-120h-80v560h212q7 22 16 42t22 38H200Zm280-640q17 0 28.5-11.5T520-800q0-17-11.5-28.5T480-840q-17 0-28.5 11.5T440-800q0 17 11.5 28.5T480-760Z"/>                            </svg>
+                           <span class="ml-2 text-sm font-medium">Requests pending</span>
+                        </a>
+                        <p class="text-xs text-gray-500 ml-10 mt-1">Check the status of your guarantee requests</p>
+                    </div>
+                </div>
+
+                <!-- Guarantees  expanded -->
+                <div class="pb-3">
+                    <h2 class="px-3 text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">Guarantees History</h2>
+                    <div class="mt-3 space-y-1">
+                        <a routerLink="/dashboard-client/active-guaranted-credits" 
+                           routerLinkActive="!bg-[#D9FF43] !text-black !border-[#D9FF43]"
+                           [routerLinkActiveOptions]="{exact: true}"
+                           class="flex items-center px-3 py-2.5 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                           <svg class="w-5 h-5 text-gray-400 group-hover:text-black" fill="currentColor" viewBox="0 -960 960 960">
+                            <path d="m422-232 207-248H469l29-227-185 267h139l-30 208ZM320-80l40-280H160l360-520h80l-40 320h240L400-80h-80Zm151-390Z"/>                           </svg>
+                           <span class="ml-2 text-sm font-medium">Your active guarantees</span>
+                        </a>
+                        <p class="text-xs text-gray-500 ml-10 mt-1">Consult credits guaranted</p>
+                    </div>
+
+                    <div class="mt-3 space-y-1">
+                        <a routerLink="/dashboard-client/guarantee-history" 
+                           routerLinkActive="!bg-[#D9FF43] !text-black !border-[#D9FF43]"
+                           [routerLinkActiveOptions]="{exact: true}"
+                           class="flex items-center px-3 py-2.5 text-gray-400 border border-transparent rounded-xl transition-all duration-300 hover:bg-[#D9FF43] hover:text-black group cursor-pointer">
+                            <svg class="w-5 h-5 text-gray-400 group-hover:text-black" fill="currentColor" viewBox="0 -960 960 960">
+                                <path d="M480-120q-138 0-240.5-91.5T122-440h82q14 104 92.5 172T480-200q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h110v80H120v-240h80v94q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm112-192L440-464v-216h80v184l128 128-56 56Z"/>                            </svg>
+                            <span class="ml-2 text-sm font-medium">Guarantee history</span>
+                        </a>
+                        <p class="text-xs text-gray-500 ml-10 mt-1">Check your old guarantees</p>
+                    </div>
+                </div>
+
+    
+            </nav>
+        </div>
+
+        <!-- Investments expanded -->
+        <div *ngIf="isExpanded('Investments')" class="absolute left-0 h-screen px-6 py-6 overflow-y-auto sm:w-65 w-60 bg-black border-r border-[#D9FF43]/5">
+            <div class="relative mb-6">
+                <div class="relative">
+                    <input type="text" 
+                           placeholder="Search investments..." 
+                           class="w-full px-4 py-2.5 text-sm text-gray-300 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-[#D9FF43] focus:ring-1 focus:ring-[#D9FF43] transition-colors duration-200 pl-10"
+                    >
+                    <svg class="w-5 h-5 absolute left-3 top-2.5 text-gray-400" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </div>
+            </div>
+
+            
+        </div>
+
+        <!-- Insurance expanded -->
+        <div *ngIf="isExpanded('Insurance')" class="absolute left-0 h-screen px-6 py-6 overflow-y-auto sm:w-65 w-60 bg-black border-r border-[#D9FF43]/5">
+            <div class="relative mb-6">
+                <div class="relative">
+                    <input type="text" 
+                           placeholder="Search insurance..." 
+                           class="w-full px-4 py-2.5 text-sm text-gray-300 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-[#D9FF43] focus:ring-1 focus:ring-[#D9FF43] transition-colors duration-200 pl-10"
+                    >
+                    <svg class="w-5 h-5 absolute left-3 top-2.5 text-gray-400" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</aside>

@@ -1,0 +1,77 @@
+<div class="min-h-screen flex items-center justify-center bg-[#000000]">
+  <div class="max-w-md w-full space-y-8 p-8 bg-[#023436] rounded-lg shadow-lg">
+    <div>
+      <h2 class="mt-6 text-center text-3xl font-extrabold text-[#D9FF43]">Two-Factor Authentication</h2>
+      <p class="mt-2 text-center text-sm text-gray-300">
+        Please check your email for the verification code
+      </p>
+    </div>
+    
+    <form [formGroup]="verificationForm" (ngSubmit)="onSubmit()" class="mt-8 space-y-6">
+      <div>
+        <label for="code" class="sr-only">Verification Code</label>
+        <input
+          formControlName="code"
+          type="text"
+          required
+          class="appearance-none rounded relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#D9FF43] focus:border-[#D9FF43] focus:z-10 sm:text-sm"
+          placeholder="Enter verification code"
+        />
+      </div>
+
+      <div>
+        <button
+          type="submit"
+          [disabled]="verificationForm.invalid || isLoading"
+          class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-[#012A2B] bg-[#D9FF43] hover:bg-[#D9FF43]/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#D9FF43] disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+            <svg
+              *ngIf="!isLoading"
+              class="h-5 w-5 text-[#012A2B] group-hover:text-[#012A2B]/90"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 12a2 2 0 100-4 2 2 0 000 4z"
+              />
+              <path
+                fill-rule="evenodd"
+                d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <svg
+              *ngIf="isLoading"
+              class="animate-spin h-5 w-5 text-[#012A2B]"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+              ></circle>
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+              ></path>
+            </svg>
+          </span>
+          {{ isLoading ? 'Verifying...' : 'Verify Code' }}
+        </button>
+      </div>
+
+      <div *ngIf="error" class="mt-2 text-center text-sm text-red-600">
+        {{ error }}
+      </div>
+    </form>
+  </div>
+</div> 

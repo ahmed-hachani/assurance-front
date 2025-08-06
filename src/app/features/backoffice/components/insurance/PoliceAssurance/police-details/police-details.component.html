@@ -1,0 +1,72 @@
+<div class="details-container">
+  <div class="details-header">
+    <h3 class="details-title">Détails de la Police d'Assurance</h3>
+    <div class="details-actions">
+      <button class="btn btn-primary" (click)="editPoliceAssurance()">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15.828 9 18.7V16a2 2 0 012-2h2.172a.422.422 0 00.3-.121l3-3a.422.422 0 00-.121-.3V9a2 2 0 012-2h2.172a.422.422 0 00.3-.121l3-3a.422.422 0 00-.121-.3V5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15.828 9 18.7V16a2 2 0 012-2h2.172a.422.422 0 00.3-.121l3-3a.422.422 0 00-.121-.3V9a2 2 0 012-2h2.172a.422.422 0 00.3-.121l3-3a.422.422 0 00-.121-.3V5" />
+        </svg>
+        Modifier
+      </button>
+      <button class="btn btn-secondary" (click)="goBack()">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18m-4-4l-4 4m0 0l4 4m-4-4h18" />
+        </svg>
+        Retour
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && policeAssurance" class="details-section">
+    <h4 class="section-title">Informations Générales</h4>
+    <div class="info-grid">
+      <div class="info-item">
+        <label class="info-label">ID:</label>
+        <div class="info-value">{{ policeAssurance.idPoliceAssurance }}</div>
+      </div>
+      <div class="info-item">
+        <label class="info-label">Nom:</label>
+        <div class="info-value">{{ policeAssurance.nom }}</div>
+      </div>
+      <div class="info-item">
+        <label class="info-label">Statut:</label>
+        <div class="info-value">
+          <span class="status-badge"
+                [ngClass]="{
+                  'status-active': policeAssurance.statut === 'ACTIVE',
+                  'status-expired': policeAssurance.statut === 'EXPIREE',
+                  'status-pending': policeAssurance.statut === 'EN_ATTENTE'
+                }">
+            {{ policeAssurance.statut }}
+          </span>
+        </div>
+      </div>
+      <div class="info-item">
+        <label class="info-label">Prime Annuelle:</label>
+        <div class="info-value">{{ policeAssurance.primeAnnuelle | currency:'EUR' }}</div>
+      </div>
+      <div class="info-item">
+        <label class="info-label">Franchise:</label>
+        <div class="info-value">{{ policeAssurance.franchise | currency:'EUR' }}</div>
+      </div>
+      <div class="info-item">
+        <label class="info-label">Date de Début:</label>
+        <div class="info-value">{{ policeAssurance.dateDebut | date:'dd/MM/yyyy' }}</div>
+      </div>
+      <div class="info-item">
+        <label class="info-label">Date de Fin:</label>
+        <div class="info-value">{{ policeAssurance.dateFin | date:'dd/MM/yyyy' }}</div>
+      </div>
+      </div>
+  </div>
+
+  <div *ngIf="!isLoading && !policeAssurance" class="alert alert-danger">
+    Police d'assurance non trouvée
+  </div>
+</div>

@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Trading Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.3/build/global/luxon.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.3.1/dist/chartjs-adapter-luxon.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+    <style>
+        :root {
+            --primary-color: #2a3990;
+            --secondary-color: #3498db;
+            --background-dark: #1a1a2e;
+            --card-bg: #23283e;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+        }
+        
+        body {
+            background-color: var(--background-dark);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .dashboard-container {
+            padding: 1.5rem;
+        }
+        
+        .navbar {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .card {
+            background-color: var(--card-bg);
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-header {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-weight: 600;
+        }
+        
+        table {
+            color: var(--text-primary);
+        }
+        
+        .table-dark {
+            background-color: var(--card-bg);
+        }
+        
+        .coin-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .positive {
+            color: var(--success-color) !important;
+        }
+        
+        .negative {
+            color: var(--danger-color) !important;
+        }
+        
+        .filter-btn {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            margin-right: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .search-box {
+            background-color: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            border-radius: 5px;
+        }
+        
+        .search-box:focus {
+            background-color: rgba(0, 0, 0, 0.3);
+            border-color: var(--secondary-color);
+            color: var(--text-primary);
+            box-shadow: none;
+        }
+        
+        .asset-card {
+            background: linear-gradient(145deg, #2c3454, #1e2338);
+            border-radius: 15px;
+            padding: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .asset-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 350px;
+            width: 100%;
+        }
+        
+        .nft-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nft-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .nft-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .nft-info {
+            padding: 1rem;
+        }
+        
+        .sidebar {
+            background-color: var(--card-bg);
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            padding: 1.5rem 1rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .sidebar-menu a {
+            color: var(--text-secondary);
+            display: block;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: rgba(42, 57, 144, 0.2);
+            color: var(--text-primary);
+        }
+        
+        .sidebar-menu i {
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                height: auto;
+                position: relative;
+            }
+        }
+        
+        .candlestick-container {
+            height: 400px;
+            width: 100%;
+            position: relative;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .chart-controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 100;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .interval-btn {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            font-size: 12px;
+            padding: 2px 8px;
+            cursor: pointer;
+        }
+        
+        .interval-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .real-time-price {
+            font-size: 28px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .price-up {
+            color: var(--success-color);
+        }
+        
+        .price-down {
+            color: var(--danger-color);
+        }
+        
+        .price-unchanged {
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <!-- Sidebar -->
+            <div class="col-md-2 d-none d-md-block sidebar">
+                <div class="d-flex align-items-center mb-4">
+                    <h4 class="m-0"><i class="bi bi-graph-up-arrow text-primary me-2"></i>TradePro</h4>
+                </div>
+                <div class="sidebar-menu">
+                    <a href="#" class="active"><i class="bi bi-house-door"></i> Dashboard</a>
+                    <a href="#"><i class="bi bi-currency-exchange"></i> Markets</a>
+                    <a href="#"><i class="bi bi-wallet2"></i> Portfolio</a>
+                    <a href="#"><i class="bi bi-graph-up"></i> Trading</a>
+                    <a href="#"><i class="bi bi-collection"></i> NFTs</a>
+                    <a href="#"><i class="bi bi-gear"></i> Settings</a>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-10">
+                <!-- Navbar -->
+                <nav class="navbar navbar-expand-lg">
+                    <div class="container-fluid">
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbarNav">
+                            <form class="d-flex me-auto">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-transparent border-0">
+                                        <i class="bi bi-search text-secondary"></i>
+                                    </span>
+                                    <input class="form-control search-box border-0" type="search" placeholder="Search assets...">
+                                </div>
+                            </form>
+                            <ul class="navbar-nav ms-auto">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#"><i class="bi bi-bell"></i></a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#"><i class="bi bi-person-circle"></i></a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+                
+                <!-- Dashboard Content -->
+                <div class="dashboard-container">
+                    <!-- Real-time Price Section -->
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                        <h5 class="mb-0">Real-Time Price</h5>
+                                        <select id="coin-selector" class="form-select form-select-sm ms-3 bg-dark text-light" style="width: auto;">
+                                            <!-- Coin options will be populated here -->
+                                        </select>
+                                    </div>
+                                    <div id="last-update" class="text-secondary small">Last update: --:--:--</div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="d-flex flex-column">
+                                                <div class="d-flex align-items-center mb-3">
+                                                    <img id="selected-coin-img" src="" alt="" class="coin-icon">
+                                                    <div>
+                                                        <h4 id="selected-coin-name" class="mb-0">--</h4>
+                                                        <span id="selected-coin-symbol" class="text-secondary">--</span>
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <span class="real-time-price" id="real-time-price">$0.00</span>
+                                                    <div class="d-flex align-items-center mt-2">
+                                                        <span id="price-change-percent" class="badge bg-success me-2">+0.00%</span>
+                                                        <span id="price-change-period" class="text-secondary">24h</span>
+                                                    </div>
+                                                </div>
+                                                <div class="mt-4">
+                                                    <div class="row g-2">
+                                                        <div class="col-6">
+                                                            <div class="p-2 rounded bg-dark">
+                                                                <small class="text-secondary d-block">24h High</small>
+                                                                <span id="price-high">$0.00</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <div class="p-2 rounded bg-dark">
+                                                                <small class="text-secondary d-block">24h Low</small>
+                                                                <span id="price-low">$0.00</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <div class="candlestick-container" id="candlestick-chart">
+                                                <div class="chart-controls">
+                                                    <button class="interval-btn active" data-interval="1m">1m</button>
+                                                    <button class="interval-btn" data-interval="5m">5m</button>
+                                                    <button class="interval-btn" data-interval="15m">15m</button>
+                                                    <button class="interval-btn" data-interval="1h">1h</button>
+                                                    <button class="interval-btn" data-interval="4h">4h</button>
+                                                    <button class="interval-btn" data-interval="1d">1d</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Overview Section -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title text-secondary">Portfolio Value</h6>
+                                    <h3 class="mt-3 mb-3">$24,567.89</h3>
+                                    <div class="d-flex align-items-center">
+                                        <span class="badge bg-success me-2"><i class="bi bi-arrow-up"></i> 2.45%</span>
+                                        <small class="text-secondary">Today</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title text-secondary">24h Trading Volume</h6>
+                                    <h3 class="mt-3 mb-3">$589.7B</h3>
+                                    <div class="d-flex align-items-center">
+                                        <span class="badge bg-danger me-2"><i class="bi bi-arrow-down"></i> 1.2%</span>
+                                        <small class="text-secondary">vs Yesterday</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title text-secondary">BTC Dominance</h6>
+                                    <h3 class="mt-3 mb-3">53.8%</h3>
+                                    <div class="d-flex align-items-center">
+                                        <span class="badge bg-success me-2"><i class="bi bi-arrow-up"></i> 0.3%</span>
+                                        <small class="text-secondary">Last 24h</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title text-secondary">Market Cap</h6>
+                                    <h3 class="mt-3 mb-3">$1.09T</h3>
+                                    <div class="d-flex align-items-center">
+                                        <span class="badge bg-success me-2"><i class="bi bi-arrow-up"></i> 1.8%</span>
+                                        <small class="text-secondary">Last 24h</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chart Section -->
+                    <div class="row mb-4">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">Market Overview</h5>
+                                    <div>
+                                        <button class="btn btn-sm filter-btn active">1D</button>
+                                        <button class="btn btn-sm filter-btn">1W</button>
+                                        <button class="btn btn-sm filter-btn">1M</button>
+                                        <button class="btn btn-sm filter-btn">1Y</button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <canvas id="marketChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Top Gainers</h5>
+                                </div>
+                                <div class="card-body p-0">
+                                    <ul class="list-group list-group-flush" id="top-gainers-list">
+                                        <!-- Top gainers will be populated here -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Crypto Table -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">Market Trends</h5>
+                                    <div class="d-flex align-items-center">
+                                        <div class="input-group me-3">
+                                            <input type="text" class="form-control search-box" placeholder="Search coin...">
+                                        </div>
+                                        <div class="dropdown">
+                                            <button class="btn filter-btn dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown">
+                                                Filter
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-dark">
+                                                <li><a class="dropdown-item" href="#">All</a></li>
+                                                <li><a class="dropdown-item" href="#">Market Cap</a></li>
+                                                <li><a class="dropdown-item" href="#">Volume</a></li>
+                                                <li><a class="dropdown-item" href="#">Price Change</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-borderless align-middle">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">#</th>
+                                                    <th scope="col">Coin</th>
+                                                    <th scope="col">Price</th>
+                                                    <th scope="col">24h Change</th>
+                                                    <th scope="col">Market Cap</th>
+                                                    <th scope="col">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="crypto-table-body">
+                                                <!-- Cryptocurrency data will be populated here -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- NFT Section -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Top NFT Collections</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row" id="nft-grid">
+                                        <!-- NFT data will be populated here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Fetch the JSON data
+            let apiData = null;
+            let dataLastFetched = 0;
+            
+            function fetchApiData() {
+                const baseUrl = "https://api.coingecko.com/api/v3/coins/markets";
+                
+                // Add rate limiting protection
+                const now = Date.now();
+                const timeSinceLastFetch = now - dataLastFetched;
+                
+                // If we've fetched within the last 800ms, use cached data to avoid overwhelming the API
+                if (apiData && timeSinceLastFetch < 800) {
+                    console.log("Using cached data to avoid rate limiting");
+                    return Promise.resolve(apiData);
+                }
+                
+                const params = {
+                    vs_currency: "usd",
+                    per_page: 10,  // Further reduce to even fewer coins to avoid rate limits at 1-second refresh
+                    page: 1,
+                    sparkline: true,  // Get price history data
+                    price_change_percentage: "1h,24h,7d", // Get price change data
+                    timestamp: Date.now()  // Add a cache-busting parameter to prevent browser caching
+                };
+                
+                const queryString = Object.entries(params)
+                    .map(([key, value]) => `${key}=${value}`)
+                    .join('&');
+                
+                const apiUrl = `${baseUrl}?${queryString}`;
+                
+                console.log("Fetching data from CoinGecko API:", apiUrl);
+                
+                return fetch(apiUrl)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! Status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        // Format received data into the structure our dashboard expects
+                        if (!data || !Array.isArray(data)) {
+                            console.error("Invalid data format received from API:", data);
+                            return null;
+                        }
+                        
+                        // Transform CoinGecko API data into our dashboard format
+                        const formattedData = {
+                            coins: data.map(coin => ({
+                                item: {
+                                    id: coin.id,
+                                    coin_id: coin.id,
+                                    name: coin.name,
+                                    symbol: coin.symbol.toUpperCase(),
+                                    market_cap_rank: coin.market_cap_rank,
+                                    thumb: coin.image,
+                                    small: coin.image,
+                                    large: coin.image,
+                                    slug: coin.id,
+                                    price_btc: coin.current_price / 77000, // Approximate conversion
+                                    score: 0,
+                                    data: {
+                                        price: coin.current_price,
+                                        market_cap: coin.market_cap,
+                                        total_volume: coin.total_volume,
+                                        price_change_percentage_24h: {
+                                            usd: coin.price_change_percentage_24h || 0
+                                        },
+                                        sparkline: coin.sparkline_in_7d
+                                    }
+                                }
+                            }))
+                        };
+                        
+                        // Store the data and update timestamp
+                        dataLastFetched = Date.now();
+                        apiData = formattedData;
+                        return formattedData;
+                    })
+                    .catch(error => {
+                        console.error("Error loading the data:", error);
+                        return null;
+                    });
+            }
+            
+            // Function to refresh data periodically
+            function setupDataRefresh() {
+                // Refresh data every 1 second for maximum real-time responsiveness
+                setInterval(() => {
+                    console.log("Refreshing CoinGecko API data...");
+                    fetchApiData()
+                        .then(data => {
+                            if (data) {
+                                // Update UI with fresh data
+                                populateCryptoTable(data.coins);
+                                populateTopGainers(data.coins);
+                                
+                                if (data.nfts && Array.isArray(data.nfts)) {
+                                    populateNFTs(data.nfts);
+                                }
+                                
+                                // Update the selected coin if needed
+                                if (selectedCoin) {
+                                    // Find the updated data for the current selected coin
+                                    const updatedCoinData = data.coins.find(c => 
+                                        c.item && selectedCoin.id && c.item.id === selectedCoin.id);
+                                    
+                                    if (updatedCoinData && updatedCoinData.item) {
+                                        // Update the current chart with fresh price
+                                        selectedCoin = updatedCoinData.item;
+                                        updatePriceFromApiData(selectedCoin);
+                                    }
+                                }
+                                
+                                document.getElementById('last-update').textContent = 
+                                    `Last update: ${new Date().toLocaleTimeString()}`;
+                            }
+                        });
+                }, 1000); // Refresh every 1 second
+            }
+            
+            // Initial data load and setup
+            fetchApiData()
+                .then(data => {
+                    if (data) {
+                        // Process and populate data
+                        populateCryptoTable(data.coins);
+                        populateTopGainers(data.coins);
+                        
+                        if (data.nfts && Array.isArray(data.nfts)) {
+                            populateNFTs(data.nfts);
+                        }
+                        
+                        populateCoinSelector(data.coins);
+                        createMarketChart();
+                        
+                        // Initialize candlestick chart
+                        candlestickChart = initCandlestickChart();
+                        if (candlestickChart && data.coins.length > 0 && data.coins[0].item) {
+                            selectedCoin = data.coins[0].item;
+                            initializeCandlestickWithApiData(selectedCoin);
+                        }
+                        
+                        // Setup periodic data refresh
+                        setupDataRefresh();
+                    } else {
+                        // Initialize with fallback data if API fails
+                        initializeWithFallbackData();
+                    }
+                })
+                .catch(error => {
+                    console.error("Error in initial data load:", error);
+                    initializeWithFallbackData();
+                });
+            
+            function initializeWithFallbackData() {
+                console.log("Initializing with fallback data...");
+                candlestickChart = initCandlestickChart();
+                
+                if (candlestickChart) {
+                    // Create a dummy coin object with realistic Bitcoin price
+                    const dummyCoin = {
+                        name: "Bitcoin",
+                        symbol: "BTC",
+                        id: "bitcoin",
+                        thumb: "https://assets.coingecko.com/coins/images/1/thumb/bitcoin.png",
+                        data: {
+                            price: 77359.45,
+                            price_change_percentage_24h: {
+                                usd: 1.43
+                            },
+                            market_cap: 1520000000000 // $1.52T
+                        }
+                    };
+                    
+                    // Update the UI elements
+                    const imgElement = document.getElementById('selected-coin-img');
+                    const nameElement = document.getElementById('selected-coin-name');
+                    const symbolElement = document.getElementById('selected-coin-symbol');
+                    
+                    if (imgElement) imgElement.src = dummyCoin.thumb;
+                    if (nameElement) nameElement.textContent = dummyCoin.name;
+                    if (symbolElement) symbolElement.textContent = dummyCoin.symbol;
+                    
+                    selectedCoin = dummyCoin;
+                    loadCandlestickData(dummyCoin, currentInterval);
+                }
+            }
+            
+            function initializeCandlestickWithApiData(coin) {
+                loadCandlestickData(coin, currentInterval);
+                
+                // We don't need separate updates since we refresh the API every 1 second
+                clearInterval(priceUpdateInterval);
+            }
+            
+            function updatePriceFromApiData(coin) {
+                if (!coin || !coin.data || !coin.data.price) return;
+                
+                const lastCandle = candleData[candleData.length - 1];
+                const currentSeries = candlestickChart.series()[0];
+                if (!currentSeries || !lastCandle) return;
+                
+                try {
+                    // Get the base price from the API
+                    const basePrice = parseFloat(coin.data.price);
+                    
+                    // Add small random fluctuations to simulate real-time movement
+                    // but keep it centered around the actual API price
+                    const volatility = basePrice * 0.0005; // Very small volatility (0.05%)
+                    const priceChange = (Math.random() * volatility * 2) - volatility;
+                    const newPrice = basePrice + priceChange;
+                    
+                    // Update the current time
+                    const now = new Date();
+                    now.setSeconds(0, 0);
+                    const time = Math.floor(now.getTime() / 1000);
+                    
+                    // If the time is the same as the last candle, update it, otherwise create a new one
+                    if (time === lastCandle.time) {
+                        // Update the existing candle
+                        const newClose = newPrice;
+                        const newHigh = Math.max(lastCandle.high, newClose);
+                        const newLow = Math.min(lastCandle.low, newClose);
+                        
+                        lastCandle.close = newClose;
+                        lastCandle.high = newHigh;
+                        lastCandle.low = newLow;
+                        
+                        currentSeries.update(lastCandle);
+                    } else {
+                        // Create a new candle
+                        const newCandle = {
+                            time: time,
+                            open: lastCandle.close,
+                            high: Math.max(lastCandle.close, newPrice),
+                            low: Math.min(lastCandle.close, newPrice),
+                            close: newPrice
+                        };
+                        
+                        candleData.push(newCandle);
+                        currentSeries.update(newCandle);
+                    }
+                    
+                    // Update the price display
+                    updatePriceDisplay(coin, newPrice);
+                    
+                    // Update the last update time
+                    document.getElementById('last-update').textContent = 
+                        `Last update: ${new Date().toLocaleTimeString()}`;
+                } catch (error) {
+                    console.error("Error updating price from API data:", error);
+                }
+            }
+            
+            // Initialize the market chart
+            function createMarketChart() {
+                const ctx = document.getElementById('marketChart').getContext('2d');
+                
+                // Sample data for demonstration
+                const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                const data = {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Bitcoin (BTC)',
+                        data: [44000, 39000, 42000, 47000, 55000, 58000, 56000, 60000, 58000, 62000, 64000, 61000],
+                        borderColor: '#3498db',
+                        backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true
+                    },
+                    {
+                        label: 'Ethereum (ETH)',
+                        data: [2800, 2500, 2700, 3000, 3200, 3500, 3300, 3600, 3400, 3700, 3900, 3800],
+                        borderColor: '#2ecc71',
+                        backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true
+                    }]
+                };
+                
+                const config = {
+                    type: 'line',
+                    data: data,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    color: '#ffffff'
+                                }
+                            },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                ticks: {
+                                    color: '#a0a0a0'
+                                }
+                            },
+                            y: {
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                ticks: {
+                                    color: '#a0a0a0',
+                                    callback: function(value) {
+                                        return '$' + value.toLocaleString();
+                                    }
+                                }
+                            }
+                        },
+                        interaction: {
+                            mode: 'nearest',
+                            axis: 'x',
+                            intersect: false
+                        }
+                    }
+                };
+                
+                new Chart(ctx, config);
+            }
+            
+            // Populate the cryptocurrency table
+            function populateCryptoTable(coins) {
+                const tableBody = document.getElementById('crypto-table-body');
+                tableBody.innerHTML = '';
+                
+                coins.forEach((coinData, index) => {
+                    const coin = coinData.item;
+                    const priceChangePercent = coin.data.price_change_percentage_24h.usd;
+                    const isPositive = priceChangePercent > 0;
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${coin.market_cap_rank || index + 1}</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="${coin.thumb}" alt="${coin.name}" class="coin-icon">
+                                <div>
+                                    <h6 class="mb-0">${coin.name}</h6>
+                                    <small class="text-secondary">${coin.symbol}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>$${parseFloat(coin.data.price).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 8})}</td>
+                        <td class="${isPositive ? 'positive' : 'negative'}">
+                            ${isPositive ? '+' : ''}${priceChangePercent.toFixed(2)}%
+                        </td>
+                        <td>$${formatMarketCap(coin.data.market_cap)}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary">Trade</button>
+                        </td>
+                    `;
+                    
+                    tableBody.appendChild(row);
+                });
+            }
+            
+            // Populate the top gainers list
+            function populateTopGainers(coins) {
+                const topGainersList = document.getElementById('top-gainers-list');
+                topGainersList.innerHTML = '';
+                
+                // Sort coins by 24h price change in descending order
+                const sortedCoins = [...coins].sort((a, b) => {
+                    return b.item.data.price_change_percentage_24h.usd - a.item.data.price_change_percentage_24h.usd;
+                }).slice(0, 5); // Get top 5
+                
+                sortedCoins.forEach(coinData => {
+                    const coin = coinData.item;
+                    const priceChangePercent = coin.data.price_change_percentage_24h.usd;
+                    
+                    if (priceChangePercent > 0) {
+                        const listItem = document.createElement('li');
+                        listItem.className = 'list-group-item bg-transparent border-bottom';
+                        listItem.innerHTML = `
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center">
+                                    <img src="${coin.thumb}" alt="${coin.name}" class="coin-icon" style="width: 24px; height: 24px;">
+                                    <div>
+                                        <h6 class="mb-0">${coin.name}</h6>
+                                        <small class="text-secondary">${coin.symbol}</small>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <h6 class="mb-0">$${parseFloat(coin.data.price).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 8})}</h6>
+                                    <small class="positive">+${priceChangePercent.toFixed(2)}%</small>
+                                </div>
+                            </div>
+                        `;
+                        
+                        topGainersList.appendChild(listItem);
+                    }
+                });
+            }
+            
+            // Populate the NFTs section
+            function populateNFTs(nfts) {
+                const nftGrid = document.getElementById('nft-grid');
+                nftGrid.innerHTML = '';
+                
+                // Display 4 NFTs
+                const displayNfts = nfts.slice(0, 4);
+                
+                displayNfts.forEach(nft => {
+                    const col = document.createElement('div');
+                    col.className = 'col-md-3 mb-4';
+                    
+                    col.innerHTML = `
+                        <div class="nft-card">
+                            <img src="${nft.thumb}" alt="${nft.name}" onerror="this.src='https://via.placeholder.com/300x180?text=NFT+Image';">
+                            <div class="nft-info">
+                                <h6>${nft.name}</h6>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <small class="text-secondary">Floor Price</small>
+                                        <p class="mb-0">${nft.floor_price_in_native_currency} ${nft.native_currency_symbol.toUpperCase()}</p>
+                                    </div>
+                                    <div class="text-end">
+                                        <small class="text-secondary">24h</small>
+                                        <p class="mb-0 ${nft.floor_price_24h_percentage_change > 0 ? 'positive' : 'negative'}">
+                                            ${nft.floor_price_24h_percentage_change > 0 ? '+' : ''}${nft.floor_price_24h_percentage_change.toFixed(2)}%
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    nftGrid.appendChild(col);
+                });
+            }
+            
+            // Helper function to format market cap
+            function formatMarketCap(marketCap) {
+                if (!marketCap) return 'N/A';
+                
+                if (marketCap >= 1e12) return (marketCap / 1e12).toFixed(2) + 'T';
+                if (marketCap >= 1e9) return (marketCap / 1e9).toFixed(2) + 'B';
+                if (marketCap >= 1e6) return (marketCap / 1e6).toFixed(2) + 'M';
+                if (marketCap >= 1e3) return (marketCap / 1e3).toFixed(2) + 'K';
+                
+                return marketCap.toFixed(2);
+            }
+            
+            // Candlestick chart for real-time price visualization
+            let candlestickChart;
+            let selectedCoin;
+            let currentInterval = '1m';
+            let priceUpdateInterval;
+            let candleData = [];
+            
+            function initCandlestickChart() {
+                const chartElement = document.getElementById('candlestick-chart');
+                if (!chartElement) {
+                    console.error("Candlestick chart element not found");
+                    return null;
+                }
+                
+                try {
+                    // Clear any existing chart
+                    chartElement.innerHTML = '';
+                    
+                    // Add the controls back
+                    const controlsDiv = document.createElement('div');
+                    controlsDiv.className = 'chart-controls';
+                    controlsDiv.innerHTML = `
+                        <button class="interval-btn active" data-interval="1m">1m</button>
+                        <button class="interval-btn" data-interval="5m">5m</button>
+                        <button class="interval-btn" data-interval="15m">15m</button>
+                        <button class="interval-btn" data-interval="1h">1h</button>
+                        <button class="interval-btn" data-interval="4h">4h</button>
+                        <button class="interval-btn" data-interval="1d">1d</button>
+                    `;
+                    chartElement.appendChild(controlsDiv);
+                    
+                    // Create new chart instance
+                    candlestickChart = LightweightCharts.createChart(chartElement, {
+                        width: chartElement.clientWidth,
+                        height: chartElement.clientHeight,
+                        layout: {
+                            background: { color: 'transparent' },
+                            textColor: '#a0a0a0',
+                        },
+                        grid: {
+                            vertLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                            horzLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                        },
+                        crosshair: {
+                            mode: LightweightCharts.CrosshairMode.Normal,
+                        },
+                        timeScale: {
+                            timeVisible: true,
+                            secondsVisible: false,
+                            borderColor: 'rgba(255, 255, 255, 0.1)',
+                        },
+                        rightPriceScale: {
+                            borderColor: 'rgba(255, 255, 255, 0.1)',
+                        },
+                    });
+                    
+                    // Resize chart on container resizes
+                    const resizeObserver = new ResizeObserver(entries => {
+                        if (entries.length === 0 || entries[0].target !== chartElement) { return; }
+                        const { width, height } = entries[0].contentRect;
+                        candlestickChart.resize(width, height);
+                        setTimeout(() => {
+                            candlestickChart.timeScale().fitContent();
+                        }, 0);
+                    });
+                    resizeObserver.observe(chartElement);
+                    
+                    // Set up interval buttons
+                    document.querySelectorAll('.interval-btn').forEach(button => {
+                        button.addEventListener('click', () => {
+                            const interval = button.getAttribute('data-interval');
+                            document.querySelectorAll('.interval-btn').forEach(btn => btn.classList.remove('active'));
+                            button.classList.add('active');
+                            currentInterval = interval;
+                            loadCandlestickData(selectedCoin, interval);
+                        });
+                    });
+                    
+                    return candlestickChart;
+                } catch (error) {
+                    console.error("Error initializing candlestick chart:", error);
+                    return null;
+                }
+            }
+            
+            function loadCandlestickData(coin, interval) {
+                // For demo purposes, we'll generate random candlestick data
+                // In a real application, you would fetch this from an API
+                
+                // Remove any existing series
+                if (candlestickChart && candlestickChart.series) {
+                    const series = candlestickChart.series();
+                    if (series && series.length) {
+                        series.forEach(s => {
+                            candlestickChart.removeSeries(s);
+                        });
+                    }
+                }
+                
+                // Generate random candle data
+                const currentTime = new Date();
+                currentTime.setSeconds(0, 0);
+                let basePrice = coin && coin.data && coin.data.price ? 
+                    parseFloat(coin.data.price) : 
+                    Math.random() * 1000 + 100; // Fallback price if data is missing
+                
+                if (isNaN(basePrice) || basePrice <= 0) {
+                    // Use realistic Bitcoin price if we need a fallback
+                    basePrice = 77359.45; // Current BTC price around $77,359.45
+                }
+                
+                // Adjust volatility to be more realistic for the asset
+                // Bitcoin typically has lower volatility in short timeframes
+                const volatility = basePrice * 0.005; // 0.5% volatility
+                
+                const intervalMinutes = {
+                    '1m': 1,
+                    '5m': 5,
+                    '15m': 15,
+                    '1h': 60,
+                    '4h': 240,
+                    '1d': 1440
+                };
+                
+                const minuteMs = 60 * 1000;
+                const timeIncrement = intervalMinutes[interval] * minuteMs;
+                
+                // Generate some historical data
+                candleData = [];
+                for (let i = 100; i >= 0; i--) {
+                    const time = new Date(currentTime.getTime() - i * timeIncrement);
+                    
+                    // Random price movement
+                    const rangeMin = basePrice - volatility;
+                    const rangeMax = basePrice + volatility;
+                    const open = basePrice;
+                    const close = rangeMin + Math.random() * (rangeMax - rangeMin);
+                    const high = Math.max(open, close) + Math.random() * volatility * 0.5;
+                    const low = Math.min(open, close) - Math.random() * volatility * 0.5;
+                    
+                    basePrice = close; // For the next candle
+                    
+                    candleData.push({
+                        time: Math.floor(time.getTime() / 1000),
+                        open: open,
+                        high: high,
+                        low: low,
+                        close: close
+                    });
+                }
+                
+                // Create a new series with the data
+                try {
+                    const newCandleSeries = candlestickChart.addCandlestickSeries({
+                        upColor: '#26a69a',
+                        downColor: '#ef5350',
+                        borderVisible: false,
+                        wickUpColor: '#26a69a',
+                        wickDownColor: '#ef5350',
+                    });
+                    
+                    newCandleSeries.setData(candleData);
+                    
+                    // Update price display
+                    const lastCandle = candleData[candleData.length - 1];
+                    updatePriceDisplay(coin, lastCandle.close);
+                    
+                    // Set up real-time updates
+                    clearInterval(priceUpdateInterval);
+                    priceUpdateInterval = setInterval(() => {
+                        simulateRealTimeUpdate(newCandleSeries, coin);
+                    }, 2000); // Update every 2 seconds for more frequent real-time feel
+                    
+                    // Fit all the data
+                    candlestickChart.timeScale().fitContent();
+                } catch (error) {
+                    console.error("Error setting up candlestick chart:", error);
+                }
+            }
+            
+            function simulateRealTimeUpdate(series, coin) {
+                if (!candleData || candleData.length === 0) {
+                    console.error("No candle data available for updates");
+                    return;
+                }
+                
+                const lastCandle = candleData[candleData.length - 1];
+                // Use smaller volatility for updates to simulate realistic price movements
+                const volatility = parseFloat(coin?.data?.price || 77359.45) * 0.001; // 0.1% volatility for updates
+                
+                try {
+                    // Random price movement
+                    const now = new Date();
+                    now.setSeconds(0, 0);
+                    const time = Math.floor(now.getTime() / 1000);
+                    
+                    // If the time is the same as the last candle, update it, otherwise create a new one
+                    if (time === lastCandle.time) {
+                        // Update the existing candle
+                        const close = lastCandle.close + (Math.random() * volatility * 2) - volatility;
+                        const high = Math.max(lastCandle.high, close);
+                        const low = Math.min(lastCandle.low, close);
+                        
+                        lastCandle.close = close;
+                        lastCandle.high = high;
+                        lastCandle.low = low;
+                        
+                        series.update(lastCandle);
+                        updatePriceDisplay(coin, close);
+                    } else {
+                        // Create a new candle
+                        const open = lastCandle.close;
+                        const close = open + (Math.random() * volatility * 2) - volatility;
+                        const high = Math.max(open, close) + Math.random() * volatility * 0.5;
+                        const low = Math.min(open, close) - Math.random() * volatility * 0.5;
+                        
+                        const newCandle = {
+                            time: time,
+                            open: open,
+                            high: high,
+                            low: low,
+                            close: close
+                        };
+                        
+                        candleData.push(newCandle);
+                        series.update(newCandle);
+                        updatePriceDisplay(coin, close);
+                    }
+                    
+                    // Update the last update time
+                    document.getElementById('last-update').textContent = `Last update: ${new Date().toLocaleTimeString()}`;
+                } catch (error) {
+                    console.error("Error updating candlestick chart:", error);
+                }
+            }
+            
+            function updatePriceDisplay(coin, currentPrice) {
+                try {
+                    const priceElement = document.getElementById('real-time-price');
+                    if (!priceElement) return;
+                    
+                    const previousPrice = parseFloat(priceElement.getAttribute('data-price') || '0');
+                    const priceFormatted = currentPrice.toLocaleString(undefined, {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 8
+                    });
+                    
+                    // Update price and add visual indicator for price movement
+                    priceElement.textContent = `$${priceFormatted}`;
+                    priceElement.setAttribute('data-price', currentPrice);
+                    
+                    if (previousPrice > 0) {
+                        if (currentPrice > previousPrice) {
+                            priceElement.className = 'real-time-price price-up';
+                        } else if (currentPrice < previousPrice) {
+                            priceElement.className = 'real-time-price price-down';
+                        } else {
+                            priceElement.className = 'real-time-price price-unchanged';
+                        }
+                    }
+                    
+                    // Calculate 24h high and low from our candle data
+                    if (candleData && candleData.length > 0) {
+                        const prices = candleData.map(candle => [candle.high, candle.low]).flat();
+                        const high = Math.max(...prices);
+                        const low = Math.min(...prices);
+                        
+                        const highElement = document.getElementById('price-high');
+                        const lowElement = document.getElementById('price-low');
+                        
+                        if (highElement) {
+                            highElement.textContent = `$${high.toLocaleString(undefined, {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 8
+                            })}`;
+                        }
+                        
+                        if (lowElement) {
+                            lowElement.textContent = `$${low.toLocaleString(undefined, {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 8
+                            })}`;
+                        }
+                        
+                        // Calculate and update the % change
+                        const startPrice = candleData[0].open;
+                        const percentChange = ((currentPrice - startPrice) / startPrice) * 100;
+                        const changeElement = document.getElementById('price-change-percent');
+                        
+                        if (changeElement) {
+                            changeElement.textContent = `${percentChange >= 0 ? '+' : ''}${percentChange.toFixed(2)}%`;
+                            changeElement.className = `badge ${percentChange >= 0 ? 'bg-success' : 'bg-danger'} me-2`;
+                        }
+                    }
+                } catch (error) {
+                    console.error("Error updating price display:", error);
+                }
+            }
+            
+            function populateCoinSelector(coins) {
+                try {
+                    const selector = document.getElementById('coin-selector');
+                    if (!selector) return;
+                    
+                    selector.innerHTML = '';
+                    
+                    if (!coins || !Array.isArray(coins)) {
+                        console.error("Invalid coins data received");
+                        return;
+                    }
+                    
+                    // Sort coins by market cap rank
+                    const sortedCoins = [...coins].sort((a, b) => {
+                        const rankA = a.item?.market_cap_rank || 9999;
+                        const rankB = b.item?.market_cap_rank || 9999;
+                        return rankA - rankB;
+                    });
+                    
+                    sortedCoins.forEach((coinData, index) => {
+                        if (!coinData || !coinData.item) return;
+                        
+                        const coin = coinData.item;
+                        const option = document.createElement('option');
+                        option.value = index;
+                        option.textContent = `${coin.market_cap_rank || ''} ${coin.name} (${coin.symbol})`;
+                        selector.appendChild(option);
+                    });
+                    
+                    // When coin selection changes
+                    selector.addEventListener('change', function() {
+                        const selectedIndex = parseInt(this.value);
+                        selectedCoin = coins[selectedIndex].item;
+                        
+                        // Update coin display
+                        document.getElementById('selected-coin-img').src = selectedCoin.thumb;
+                        document.getElementById('selected-coin-name').textContent = selectedCoin.name;
+                        document.getElementById('selected-coin-symbol').textContent = selectedCoin.symbol;
+                        
+                        // Reset and start candlestick chart with new coin
+                        loadCandlestickData(selectedCoin, currentInterval);
+                    });
+                    
+                    // Initialize with first coin
+                    if (coins.length > 0) {
+                        selectedCoin = coins[0].item;
+                        document.getElementById('selected-coin-img').src = selectedCoin.thumb;
+                        document.getElementById('selected-coin-name').textContent = selectedCoin.name;
+                        document.getElementById('selected-coin-symbol').textContent = selectedCoin.symbol;
+                    }
+                } catch (error) {
+                    console.error("Error populating coin selector:", error);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
